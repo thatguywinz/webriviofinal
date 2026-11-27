@@ -71,7 +71,7 @@
 }
 .orbit-list a {
   display: flex; align-items: baseline; gap: 14px;
-  font-family: var(--serif); font-size: clamp(26px, 2.7vw, 44px); line-height: 1.12; letter-spacing: -0.015em;
+  font-family: var(--serif); font-size: clamp(22px, 2.2vw, 38px); line-height: 1.12; letter-spacing: -0.015em;
   color: var(--ink);
   opacity: 0.38;
   transition: opacity .35s var(--ease), transform .5s var(--ease-out), color .35s var(--ease);
@@ -90,7 +90,7 @@
   display: flex; flex-direction: column; gap: 2px;
 }
 .orbit-meta li {
-  height: calc(clamp(26px, 2.7vw, 44px) * 1.12);
+  height: calc(clamp(22px, 2.2vw, 38px) * 1.12);
   display: flex; align-items: center; justify-content: flex-end;
   font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase;
   color: var(--mute);
@@ -108,16 +108,12 @@
 .orbit-foot .acts { display: flex; gap: 10px; }
 
 /* JS-driven phases fade these in; with JS off they're simply visible */
-.orbit.is-live .orbit-list,
-.orbit.is-live .orbit-meta,
-.orbit.is-live .orbit-foot { opacity: 0; }
+.orbit.is-live .orbit-list, .orbit.is-live .orbit-meta, .orbit.is-live .orbit-foot { opacity: 0; }
 
 /* ---------- fallback reel (mobile / reduced motion / no JS) ---------- */
 .orbit-reel { display: none; }
 .orbit:not(.is-live) .orbit-pin { height: auto; overflow: visible; padding: var(--sect-lg) 0 var(--sect-sm); }
-.orbit:not(.is-live) .orbit-stage,
-.orbit:not(.is-live) .orbit-glow,
-.orbit:not(.is-live) .orbit-meta { display: none; }
+.orbit:not(.is-live) .orbit-stage, .orbit:not(.is-live) .orbit-glow, .orbit:not(.is-live) .orbit-meta { display: none; }
 .orbit:not(.is-live) .orbit-title { position: static; display: block; padding: 0 calc(var(--gutter) + var(--safe-l)); margin-bottom: 32px; }
 .orbit:not(.is-live) .orbit-title h2 { text-align: left; font-size: clamp(56px, 13vw, 160px); }
 .orbit:not(.is-live) .orbit-list { display: none; }

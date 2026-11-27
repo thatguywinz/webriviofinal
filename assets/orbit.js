@@ -19,26 +19,35 @@
   const metas = [...meta.querySelectorAll('li')];
   const builds = items.map((li) => li.dataset.build);
 
-  /* ---- cards: 4 per build (hero, two deeper crops, the phone) ---- */
+  /* ---- cards: 3 per build (hero, a deeper crop, the phone) ---- */
   const rnd = (() => { let s = 7; return () => (s = (s * 16807) % 2147483647) / 2147483647; })();
   const cards = [];
   builds.forEach((b, bi) => {
     const kinds = [
       { cls: '', img: `/assets/work/${b}-scroll.webp`, pos: '0%' },
-      { cls: '', img: `/assets/work/${b}-scroll.webp`, pos: '38%' },
-      { cls: '', img: `/assets/work/${b}-scroll.webp`, pos: '72%' },
+      { cls: '', img: `/assets/work/${b}-scroll.webp`, pos: '55%' },
       { cls: 'ph', img: `/assets/work/${b}-phone.webp`, pos: '0%' }
     ];
     kinds.forEach((k) => {
       const el = document.createElement('div');
       el.className = 'orb-card ' + k.cls;
-      el.style.backgroundImage = `url(${k.img})`;
+      el.dataset.bg = k.img; // painted only as the section approaches (below)
       el.style.backgroundPosition = `center ${k.pos}`;
       if (k.cls === 'ph') el.style.backgroundSize = 'cover';
       stage.appendChild(el);
       cards.push({ el, build: bi, phone: !!k.cls, delay: rnd() * 0.14, sx: rnd() - 0.5, sy: rnd() - 0.5, sz: rnd(), jit: rnd() });
     });
   });
+
+  /* the card art (12 tall screenshots) loads and decodes only as the visitor
+     nears the section, so none of it competes with the hero on load */
+  const paintCards = () => cards.forEach((c) => { c.el.style.backgroundImage = `url(${c.el.dataset.bg})`; });
+  if ('IntersectionObserver' in window) {
+    const near = new IntersectionObserver((ents) => {
+      if (ents.some((e) => e.isIntersecting)) { paintCards(); near.disconnect(); }
+    }, { rootMargin: '80% 0px' });
+    near.observe(root);
+  } else paintCards();
 
   /* fibonacci sphere targets, so the cloud is even, never clumped */
   const N = cards.length;
@@ -82,7 +91,7 @@
     lastP = p;
     const { vw, vh, R } = dim;
     // phases: 0-.12 title holds · .05-.50 fly in · .36-.86 index · .84-1 scatter
-    const spin = p * 3.1;
+    const spin = p * 2.4;
     const scatter = easeIn(clamp((p - 0.84) / 0.16));
     const auto = p > 0.4 && p < 0.86 ? Math.min(builds.length - 1, Math.floor(((p - 0.4) / 0.44) * builds.length)) : -1;
     const focus = hoverIdx >= 0 ? hoverIdx : auto;
@@ -131,9 +140,9 @@
     scrollTrigger: {
       trigger: root,
       start: 'top top',
-      end: () => '+=' + Math.round(innerHeight * 3.2),
+      end: () => '+=' + Math.round(innerHeight * 4.4),
       pin: root.querySelector('.orbit-pin'),
-      scrub: 0.8,
+      scrub: 1.3,
       invalidateOnRefresh: true
     }
   });

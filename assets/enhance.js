@@ -13,7 +13,7 @@
   /* ---------------- Lenis smooth scroll + ScrollTrigger ---------------- */
   let lenis = null;
   if (hasLenis && !reduce) {
-    lenis = new Lenis({ lerp: 0.1, wheelMultiplier: 1, smoothWheel: true });
+    lenis = new Lenis({ lerp: 0.075, wheelMultiplier: 0.95, smoothWheel: true });
     window.lenis = lenis; // exposed for debugging / programmatic scroll
     if (hasGSAP && gsap.ticker) {
       gsap.ticker.add((t) => lenis.raf(t * 1000));
@@ -86,7 +86,8 @@
     };
     requestAnimationFrame(step);
   }
-  document.querySelectorAll('[data-count-to]').forEach((el) => {
+  // reduced motion keeps the real number from the HTML, never a placeholder 0
+  if (!reduce) document.querySelectorAll('[data-count-to]').forEach((el) => {
     el.textContent = (el.dataset.countPrefix || '') + '0' + (el.dataset.countSuffix || '');
     inView(el, () => animateCount(el));
   });
@@ -108,8 +109,10 @@
     });
   });
 
-  /* ---------------- before / after sliders ---------------- */
-  document.querySelectorAll('.ba').forEach((ba) => {
+  /* ---------------- before / after sliders ----------------
+     Exposed as window.wireBA so the case-file modal (motion.js) can wire the
+     copies it clones in from /case-studies. */
+  const wireBA = (ba) => {
     const range = ba.querySelector('.ba-range');
     const set = (v) => {
       v = Math.max(0, Math.min(100, v));
@@ -131,7 +134,9 @@
     ba.addEventListener('pointerup', () => { dragging = false; });
     ba.addEventListener('pointercancel', () => { dragging = false; });
     set(parseFloat(ba.dataset.start || range && range.value || 50));
-  });
+  };
+  window.wireBA = wireBA;
+  document.querySelectorAll('.ba').forEach(wireBA);
 
   /* ---------------- money-leak drips (funnel exit stream) ---------------- */
   const funnel = document.querySelector('.funnel');

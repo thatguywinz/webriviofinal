@@ -8,7 +8,21 @@
 */
 (() => {
   'use strict';
+  // Boot on the visitor's first sign of life (pointer, touch, scroll, key),
+  // once the page has loaded. The animated CSS field is already painted, so
+  // the aurora cross-fading in then costs nothing visually and keeps WebGL
+  // context creation and shader compilation off the load path entirely.
+  const EVENTS = ['pointermove', 'pointerdown', 'touchstart', 'wheel', 'scroll', 'keydown'];
+  let armed = false;
+  const fire = () => {
+    if (armed) return; armed = true;
+    EVENTS.forEach((ev) => removeEventListener(ev, fire, true));
+    const run = () => ('requestIdleCallback' in window ? requestIdleCallback(boot, { timeout: 600 }) : setTimeout(boot, 60));
+    if (document.readyState === 'complete') run(); else addEventListener('load', run, { once: true });
+  };
+  EVENTS.forEach((ev) => addEventListener(ev, fire, { capture: true, passive: true }));
 
+  function boot() {
   const canvas = document.getElementById('hero-canvas');
   if (!canvas) return;
 
@@ -26,6 +40,13 @@
       || canvas.getContext('experimental-webgl');
   } catch (e) { /* noop */ }
   if (!gl) return;
+  // Software GL (SwiftShader, llvmpipe, Microsoft Basic Render) runs this shader
+  // on the CPU and would block the main thread for seconds: keep the CSS field.
+  try {
+    const dbg = gl.getExtension('WEBGL_debug_renderer_info');
+    const renderer = dbg ? String(gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL)) : '';
+    if (/swiftshader|llvmpipe|softpipe|software|basic render/i.test(renderer)) return;
+  } catch (e) { /* noop */ }
 
   /* ---- shaders ---- */
   const vert = `
@@ -188,4 +209,5 @@
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
   raf = requestAnimationFrame(loop);
+  }
 })();

@@ -42,6 +42,13 @@
       gl = canvas.getContext('webgl', { antialias: false, alpha: true, premultipliedAlpha: false, powerPreference: 'low-power' });
     } catch (e) { /* noop */ }
     if (!gl) return;
+    // Software GL (SwiftShader, llvmpipe, Basic Render) draws this full-screen
+    // shader on the CPU every frame: keep the painted CSS depth layers instead.
+    try {
+      const dbg = gl.getExtension('WEBGL_debug_renderer_info');
+      const renderer = dbg ? String(gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL)) : '';
+      if (/swiftshader|llvmpipe|softpipe|software|basic render/i.test(renderer)) return;
+    } catch (e) { /* noop */ }
 
     const vert = 'attribute vec2 p; void main(){ gl_Position = vec4(p,0.,1.); }';
     /* Deep-weighted palette with a hard alpha ceiling (~0.15) so body text
@@ -153,7 +160,16 @@
   };
 
   /* init after first paint so hero LCP is never contested */
-  const idle = () => ('requestIdleCallback' in window ? requestIdleCallback(init, { timeout: 1200 }) : setTimeout(init, 250));
+  // start on the first interaction after load: the wisps only matter once the
+  // visitor is moving through the page, and WebGL setup stays off the load path
+  const EVENTS = ['pointermove', 'pointerdown', 'touchstart', 'wheel', 'scroll', 'keydown'];
+  let armed = false;
+  const kick = () => {
+    if (armed) return; armed = true;
+    EVENTS.forEach((ev) => removeEventListener(ev, kick, true));
+    if ('requestIdleCallback' in window) requestIdleCallback(init, { timeout: 800 }); else setTimeout(init, 120);
+  };
+  const idle = () => EVENTS.forEach((ev) => addEventListener(ev, kick, { capture: true, passive: true }));
   if (document.readyState === 'complete') idle();
   else window.addEventListener('load', idle, { once: true });
 })();

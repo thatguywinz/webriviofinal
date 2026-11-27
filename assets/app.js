@@ -124,11 +124,12 @@
   const drawer = document.querySelector('.nav-drawer');
   if (toggle && drawer) {
     const firstLink = () => drawer.querySelector('a');
+    drawer.inert = true; // closed drawer: hidden from tab order and the a11y tree
     const open = () => {
+      drawer.inert = false;
       toggle.classList.add('open');
       toggle.setAttribute('aria-expanded', 'true');
       drawer.classList.add('open');
-      drawer.setAttribute('aria-hidden', 'false');
       document.body.style.overflow = 'hidden';
       setTimeout(() => firstLink()?.focus(), 50);
     };
@@ -136,7 +137,7 @@
       toggle.classList.remove('open');
       toggle.setAttribute('aria-expanded', 'false');
       drawer.classList.remove('open');
-      drawer.setAttribute('aria-hidden', 'true');
+      drawer.inert = true;
       document.body.style.overflow = '';
     };
     toggle.addEventListener('click', () => {

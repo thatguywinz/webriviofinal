@@ -42,13 +42,12 @@
 <link rel="manifest" href="/site.webmanifest" />
 
 <!-- Fonts + CSS -->
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" />
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'" />
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" /></noscript>
+<link rel="preload" href="/assets/fonts/instrumentserif.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/assets/fonts/instrumentserif-italic.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="stylesheet" href="/assets/styles.css" />
 <link rel="stylesheet" href="/assets/enhance.css" />
+<link rel="stylesheet" href="/assets/site.css" />
 <link rel="stylesheet" href="/assets/contact.css" />
 
 <style>
@@ -151,7 +150,7 @@
           "name": "Do you work outside Toronto?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. We're based in Toronto and work right across the GTA: North York, Scarborough, Etobicoke, Mississauga, Brampton, Markham, Vaughan, and Richmond Hill. We're a service-area studio, so there's no office to visit; everything runs over email, phone, and video. We've built for businesses well outside the GTA too, as far away as BC."
+            "text": "Yes. We're based in Toronto and work right across the GTA: North York, Scarborough, Etobicoke, Mississauga, Brampton, Markham, Vaughan, and Richmond Hill. We're a service-area studio, so there's no office to visit; everything runs over email, phone, and video. Our case studies include businesses well outside the GTA too, as far away as BC."
           }
         },
         {
@@ -231,7 +230,7 @@
     </button>
   </div>
 </nav>
-<div class="nav-drawer" id="nav-drawer" role="dialog" aria-modal="true" aria-label="Menu" aria-hidden="true">
+<nav class="nav-drawer" id="nav-drawer" aria-label="Menu" inert>
   <a href="/services">Services</a>
   <a href="/process">Process</a>
   <a href="/case-studies">Work</a>
@@ -239,11 +238,13 @@
   <a href="/contact">Contact</a>
   <a class="drawer-cta" href="/contact">Start a project</a>
   <span class="drawer-meta"><a href="tel:+14374941295">(437) 494-1295</a> &middot; <a href="mailto:hello@webrivio.com">hello@webrivio.com</a></span>
-</div>
+</nav>
 
 <main id="main">
 
 <section class="quote" aria-label="Start your project">
+  <!-- enhance before first paint so the step flow never shifts the page (CLS); contact.js owns everything else -->
+  <script>document.currentScript.parentElement.classList.add('is-enhanced');</script>
   <div class="quote-inner container">
 
     <!-- the page's real H1 — visible in both the no-JS and enhanced states -->
@@ -251,7 +252,7 @@
       <span class="eyebrow">Contact · Toronto &amp; the GTA</span>
       <h1>Toronto <em class="it">web design</em>, from $499.</h1>
       <p>Tell us about your business and we'll reply within one business day to set up a free 15-20 minute fit call, where you get a price in writing. If we're not the right studio for the job, we'll say so and point you somewhere better. Builds go live 48 hours after we have your content and payment.</p>
-      <p class="tiny-mono" style="margin-top: 14px;">Prefer to talk? <a href="tel:+14374941295" style="color: var(--accent-glow);">(437) 494-1295</a> · Two founders, Toronto · Backed by Summer Company (Ontario) · You own the code</p>
+      <p class="tiny-mono" style="margin-top: 14px;">Prefer to talk? <a href="tel:+14374941295" style="color: var(--accent-glow); text-decoration: underline; text-underline-offset: 3px;">(437) 494-1295</a> · Two founders, Toronto · Backed by Summer Company (Ontario) · You own the code</p>
     </header>
 
     <!-- progress (enhanced only) -->
@@ -271,7 +272,7 @@
       <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true" />
 
       <!-- 01 · email -->
-      <div class="q-step" data-name="email">
+      <div class="q-step is-active" data-name="email">
         <span class="q-index">Your email <span class="q-sr">, step 1 of 6</span></span>
         <label class="q-q" for="q-email">What's your <em class="it">email?</em></label>
         <div class="q-field">
@@ -368,7 +369,7 @@
     <div class="q-done" role="status" aria-live="polite">
       <div class="q-check"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path pathLength="1" d="M4 12l5 5L20 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
       <h2>Sent. <em class="it">Talk soon.</em></h2>
-      <p>We read every inquiry ourselves and reply within one business day. Want to be live sooner? Start gathering your logo, photos, services and hours now; that's half of what starts the 48-hour clock (<a href="/process#content-payment">here's the list</a>). And if you think of anything else, we're at <a href="mailto:hello@webrivio.com">hello@webrivio.com</a>.</p>
+      <p>We read every inquiry ourselves and reply within one business day. Want to be live sooner? Start gathering your logo, photos, services and hours now; that's your content, and together with payment it starts the 48-hour clock (<a href="/process#content-payment">here's the list</a>). And if you think of anything else, we're at <a href="mailto:hello@webrivio.com">hello@webrivio.com</a>.</p>
     </div>
 
     <!-- back + escape hatch (enhanced only) -->
@@ -419,7 +420,7 @@
   </div>
 
   <div class="faq-grid">
-    <h2 class="display reveal" id="faq-title">
+    <h2 class="display" data-words id="faq-title">
       Answers,<br/>before you <span class="it">ask</span>.
     </h2>
 
@@ -442,7 +443,7 @@
       </details>
       <details>
         <summary><h3>Do you work outside Toronto?</h3></summary>
-        <p>Yes. We're based in Toronto and work right across the GTA: North York, Scarborough, Etobicoke, Mississauga, Brampton, Markham, Vaughan, and Richmond Hill. We're a service-area studio, so there's no office to visit; everything runs over email, phone, and video. We've built for businesses well outside the GTA too, as far away as BC.</p>
+        <p>Yes. We're based in Toronto and work right across the GTA: North York, Scarborough, Etobicoke, Mississauga, Brampton, Markham, Vaughan, and Richmond Hill. We're a service-area studio, so there's no office to visit; everything runs over email, phone, and video. Our case studies include businesses well outside the GTA too, as far away as BC.</p>
       </details>
       <details>
         <summary><h3>Do I need to provide my own photos?</h3></summary>
@@ -470,18 +471,14 @@
 
 </main>
 
-<footer role="contentinfo">
-  <div class="container">
-    <div class="foot-grid">
+<!-- ============ FOOTER (Rejouice) ============ -->
+<footer class="ft" role="contentinfo">
+  <div class="sx-in">
+    <div class="ft-top">
       <div>
-        <div class="foot-brand-row">
-          <img class="mark" src="/assets/logo.png" alt="Webrivio" width="30" height="30" />
-          <span class="wordmark"><em>Webrivio</em></span>
-        </div>
-        <p style="color: var(--ink-soft); max-width: 38ch;">
-          A Toronto web design studio for small businesses that want to look and perform like the best in their market.
-        </p>
-        <p class="tiny-mono" style="margin-top: 24px;">Toronto &amp; the GTA · Backed by Summer Company (Ontario)</p>
+        <p class="ft-tag">Websites that <span class="it">earn</span> their keep.</p>
+        <p class="ft-about">Webrivio is a Toronto web design studio run by Rudra Garg and Ayzah Ashraf. We build custom websites for small businesses across Toronto and the GTA, from $499, live 48 hours after we have your content and payment.</p>
+        <div class="ft-contact"><a href="mailto:hello@webrivio.com">hello@webrivio.com</a><a href="tel:+14374941295">(437) 494-1295</a></div>
       </div>
       <div>
         <h2>Sitemap</h2>
@@ -505,21 +502,22 @@
       <div>
         <h2>Elsewhere</h2>
         <ul>
-          <li><a href="mailto:hello@webrivio.com">hello@webrivio.com</a></li>
-          <li><a href="tel:+14374941295">(437) 494-1295</a></li>
           <li><a href="https://www.linkedin.com/company/webrivio/" rel="noopener">LinkedIn</a></li>
+          <li><a href="/privacy">Privacy</a></li>
         </ul>
       </div>
     </div>
-    <div class="foot-big reveal" aria-hidden="true"><em class="it">Web</em>rivio<span style="color: var(--accent-glow);">.</span></div>
-    <div class="foot-bottom">
-      <span>&copy; <span id="y2">2026</span> Webrivio · <a href="/privacy">Privacy</a></span>
-      <span><a href="/contact">Currently taking on new projects</a></span>
+  </div>
+  <div class="ft-word" aria-hidden="true"><span class="it">Web</span>rivio<span style="color: var(--accent-glow);">.</span></div>
+  <div class="sx-in">
+    <div class="ft-bottom">
+      <span>&copy; <span id="y">2026</span> Webrivio · Toronto &amp; the GTA · Backed by Summer Company (Ontario)</span>
+      <a href="/contact">Currently taking on new projects</a>
     </div>
   </div>
 </footer>
 
-<script>document.getElementById('y2').textContent=new Date().getFullYear();</script>
+
 <script src="/assets/app.js" defer></script>
 <script src="/assets/contact.js" defer></script>
 <!-- Vercel Speed Insights (static site) -->

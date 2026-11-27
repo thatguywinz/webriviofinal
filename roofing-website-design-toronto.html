@@ -42,13 +42,12 @@
 <link rel="manifest" href="/site.webmanifest" />
 
 <!-- Fonts + CSS -->
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" />
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'" />
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" /></noscript>
+<link rel="preload" href="/assets/fonts/instrumentserif.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/assets/fonts/instrumentserif-italic.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="stylesheet" href="/assets/styles.css" />
 <link rel="stylesheet" href="/assets/enhance.css" />
+<link rel="stylesheet" href="/assets/site.css" />
 <link rel="stylesheet" href="/assets/guide.css" />
 
 <script type="application/ld+json">
@@ -72,10 +71,10 @@
       "inLanguage": "en-CA",
       "mainEntityOfPage": { "@id": "https://webrivio.com/roofing-website-design-toronto#webpage" },
       "datePublished": "2026-07-13",
-      "dateModified": "2026-08-12",
-      "author": { "@id": "https://webrivio.com/#rudra" },
-      "publisher": { "@id": "https://webrivio.com/#organization" },
-      "image": "https://webrivio.com/assets/work/northline-scroll.jpg",
+      "dateModified": "2026-11-27",
+      "author": { "@type": "Person", "@id": "https://webrivio.com/#rudra", "name": "Rudra Garg", "url": "https://webrivio.com/about" },
+      "publisher": { "@type": "Organization", "@id": "https://webrivio.com/#organization", "name": "Webrivio", "url": "https://webrivio.com/" },
+      "image": "https://webrivio.com/assets/og-image.jpg",
       "about": { "@id": "https://webrivio.com/#organization" }
     },
     {
@@ -221,7 +220,7 @@
     </button>
   </div>
 </nav>
-<div class="nav-drawer" id="nav-drawer" role="dialog" aria-modal="true" aria-label="Menu" aria-hidden="true">
+<nav class="nav-drawer" id="nav-drawer" aria-label="Menu" inert>
   <a href="/services">Services</a>
   <a href="/process">Process</a>
   <a href="/case-studies">Work</a>
@@ -229,15 +228,15 @@
   <a href="/contact">Contact</a>
   <a class="drawer-cta" href="/contact">Start a project</a>
   <span class="drawer-meta"><a href="tel:+14374941295">(437) 494-1295</a> &middot; <a href="mailto:hello@webrivio.com">hello@webrivio.com</a></span>
-</div>
+</nav>
 
 <main id="main">
 
 <header class="page-head container" data-atm="1">
-  <div class="hero-orb" style="right:-18%; top: 26%; opacity: 0.55;" data-parallax="0.1" aria-hidden="true"></div>
+  <div class="hero-orb" style="right:-18%; top: 180px; opacity: 0.55;" data-parallax="0.1" aria-hidden="true"></div>
   <span class="eyebrow">Toronto &amp; the GTA · Roofing</span>
-  <h1 class="reveal-mask"><span>Roofing website<br/>design in <em class="it">Toronto</em>.</span></h1>
-  <p class="lede reveal">A roofing website has one job. When a homeowner in Scarborough finds a wet ring spreading across the ceiling at nine at night, yours is the number they tap. Everything else on the page is in service of that.</p>
+  <h1 class="page-title"><span>Roofing website<br/>design in <em class="it">Toronto</em>.</span></h1>
+  <p class="lede page-lede">A roofing website has one job. When a homeowner in Scarborough finds a wet ring spreading across the ceiling at nine at night, yours is the number they tap. Everything else on the page is in service of that.</p>
 
   <div class="page-head-meta">
     <div><span class="tiny-mono">Price</span><span class="v">From $499</span></div>
@@ -245,7 +244,7 @@
     <div><span class="tiny-mono">Built for</span><span class="v">Toronto &amp; the GTA</span></div>
     <div><span class="tiny-mono">The code</span><span class="v">Yours to keep</span></div>
     <div><span class="tiny-mono">Written by</span><span class="v">Rudra Garg</span></div>
-    <div><span class="tiny-mono">Updated</span><span class="v">August 2026</span></div>
+    <div><span class="tiny-mono">Updated</span><span class="v">November 2026</span></div>
   </div>
   <p class="tiny-mono reveal" style="margin-top: 20px; color: var(--mute-2);">* The 48-hour clock starts once we have your content and your payment.</p>
 </header>
@@ -352,10 +351,11 @@
           <li>A trust strip directly under the hero: local contractor, residential roofing, clear no-pressure quotes, punctual and tidy crews.</li>
           <li>A service-area ribbon that names real places (Etobicoke, Scarborough, North York, Willowdale, Downsview, York) so the visitor knows in one second whether you come to them.</li>
           <li>The page opens with the homeowner's symptom, not the company's history: the leak that keeps coming back, shingles past their years, damage after a windy night, a quote you're unsure about.</li>
-          <li>Four honest services (roof replacement, leak repair, shingle, flat), each with a page worth reading.</li>
+          <li>Four real services (roof replacement, leak repair, shingle, flat), each with a page worth reading.</li>
         </ul>
       </div>
     </article>
+    <p class="reveal" style="margin-top: 28px; color: var(--ink-soft); max-width: 62ch;">Want to see the same playbook on a working crew's site? The <a href="/case-studies#roofing" style="color: var(--accent-glow); text-decoration: underline; text-underline-offset: 3px;">Muskoka roofing rebuild</a> shows the before and after.</p>
   </div>
 </section>
 
@@ -542,41 +542,27 @@
   </div>
 </section>
 
-<section class="section-pad tight" data-atm="0.6" aria-labelledby="cta-title">
-  <div class="container">
-    <div class="cta-block">
-      <h2 id="cta-title">
-        <span class="reveal-mask"><span>Put your number</span></span><br/>
-        <span class="reveal-mask"><span>where the <em class="it">leak</em> is.</span></span>
-      </h2>
-      <p class="lede reveal">Tell us what you roof and where you drive. One short call later you'll have the price and the date: from $499, live in 48 hours once your content and payment are in.</p>
-      <div class="cta-actions reveal">
-        <a class="btn btn-primary" href="/contact">
-          <span>Start a project</span>
-          <svg class="arrow" viewBox="0 0 18 10" fill="none" aria-hidden="true"><path d="M1 5h16m-5-4 5 4-5 4" stroke="currentColor" stroke-width="1.4"/></svg>
-        </a>
-        <a class="btn btn-ghost" href="tel:+14374941295">
-          <span>(437) 494-1295</span>
-        </a>
-      </div>
-    </div>
+<!-- ============ FINALE (Rejouice "Get to know us") ============ -->
+<section class="sx sx--light fin" data-atm="0.6" aria-labelledby="cta-title">
+  <div class="sx-in">
+    <span class="lbl" style="justify-content:center">Ready when you are</span>
+    <h2 class="fin-h" id="cta-title" data-lines>Your roofing site, built properly.</h2>
+    <a class="fin-link" href="/contact">Start a <span class="it">project</span></a>
+    <p>Tell us what you roof and where you drive. We reply within one business day, and after a free 15-20 minute fit call you'll have the price in writing: from $499, live in 48 hours once your content and payment are in.</p>
+    <div class="fin-meta"><a href="tel:+14374941295">(437) 494-1295</a><a href="mailto:hello@webrivio.com">hello@webrivio.com</a><span>We reply within one business day</span></div>
   </div>
 </section>
 
 </main>
 
-<footer role="contentinfo">
-  <div class="container">
-    <div class="foot-grid">
+<!-- ============ FOOTER (Rejouice) ============ -->
+<footer class="ft" role="contentinfo">
+  <div class="sx-in">
+    <div class="ft-top">
       <div>
-        <div class="foot-brand-row">
-          <img class="mark" src="/assets/logo.png" alt="Webrivio" width="30" height="30" />
-          <span class="wordmark"><em>Webrivio</em></span>
-        </div>
-        <p style="color: var(--ink-soft); max-width: 38ch;">
-          A Toronto web design studio for small businesses that want to look and perform like the best in their market.
-        </p>
-        <p class="tiny-mono" style="margin-top: 24px;">Toronto &amp; the GTA · Backed by Summer Company (Ontario)</p>
+        <p class="ft-tag">Websites that <span class="it">earn</span> their keep.</p>
+        <p class="ft-about">Webrivio is a Toronto web design studio run by Rudra Garg and Ayzah Ashraf. We build custom websites for small businesses across Toronto and the GTA, from $499, live 48 hours after we have your content and payment.</p>
+        <div class="ft-contact"><a href="mailto:hello@webrivio.com">hello@webrivio.com</a><a href="tel:+14374941295">(437) 494-1295</a></div>
       </div>
       <div>
         <h2>Sitemap</h2>
@@ -600,19 +586,21 @@
       <div>
         <h2>Elsewhere</h2>
         <ul>
-          <li><a href="mailto:hello@webrivio.com">hello@webrivio.com</a></li>
-          <li><a href="tel:+14374941295">(437) 494-1295</a></li>
           <li><a href="https://www.linkedin.com/company/webrivio/" rel="noopener">LinkedIn</a></li>
+          <li><a href="/privacy">Privacy</a></li>
         </ul>
       </div>
     </div>
-    <div class="foot-big reveal" aria-hidden="true"><em class="it">Roof</em>ing<span style="color: var(--accent-glow);">.</span></div>
-    <div class="foot-bottom">
-      <span>&copy; <span id="y2">2026</span> Webrivio · <a href="/privacy">Privacy</a></span>
-      <span><a href="/contact">Currently taking on new projects</a></span>
+  </div>
+  <div class="ft-word" aria-hidden="true"><span class="it">Web</span>rivio<span style="color: var(--accent-glow);">.</span></div>
+  <div class="sx-in">
+    <div class="ft-bottom">
+      <span>&copy; <span id="y">2026</span> Webrivio · Toronto &amp; the GTA · Backed by Summer Company (Ontario)</span>
+      <a href="/contact">Currently taking on new projects</a>
     </div>
   </div>
 </footer>
+
 
 <div class="mobile-cta" aria-hidden="false">
   <a class="m-call" href="tel:+14374941295" aria-label="Call Webrivio">
@@ -621,13 +609,13 @@
   <a class="m-start" href="/contact">Start a project</a>
 </div>
 
-<script>document.getElementById('y2').textContent=new Date().getFullYear();</script>
 <script src="/assets/app.js" defer></script>
 <script src="/assets/atmosphere.js" defer></script>
 <script src="/assets/vendor/lenis.min.js" defer></script>
 <script src="/assets/vendor/gsap.min.js" defer></script>
 <script src="/assets/vendor/ScrollTrigger.min.js" defer></script>
 <script src="/assets/enhance.js" defer></script>
+<script src="/assets/motion.js" defer></script>
 <!-- Vercel Speed Insights (static site) -->
 <script>window.si=window.si||function(){(window.siq=window.siq||[]).push(arguments);};</script>
 <script defer src="https://cdn.vercel-insights.com/v1/speed-insights/script.js"></script>

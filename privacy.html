@@ -8,7 +8,7 @@
 <meta name="color-scheme" content="dark" />
 
 <title>Privacy Policy | Webrivio</title>
-<meta name="description" content="What we collect through the website form, our Facebook and Instagram lead form and our booking page, who handles it, where it lives, and how to have it deleted." />
+<meta name="description" content="What we collect through our website form, our Facebook and Instagram lead form and our booking page, who handles it, and how to have it deleted." />
 <link rel="canonical" href="https://webrivio.com/privacy" />
 
 <!-- Open Graph -->
@@ -16,7 +16,7 @@
 <meta property="og:site_name" content="Webrivio" />
 <meta property="og:url" content="https://webrivio.com/privacy" />
 <meta property="og:title" content="Privacy Policy | Webrivio" />
-<meta property="og:description" content="What we collect through the website form, our Facebook and Instagram lead form and our booking page, who handles it, where it lives, and how to have it deleted." />
+<meta property="og:description" content="What we collect through our website form, our Facebook and Instagram lead form and our booking page, who handles it, and how to have it deleted." />
 <meta property="og:image" content="https://webrivio.com/assets/og-image.jpg" />
 <meta property="og:image:type" content="image/jpeg" />
 <meta property="og:image:width" content="1200" />
@@ -27,7 +27,7 @@
 <!-- Twitter -->
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Privacy Policy | Webrivio" />
-<meta name="twitter:description" content="What we collect through the website form, our ad form and our booking page, who handles it, and how to have it deleted." />
+<meta name="twitter:description" content="What we collect through our website form, our Facebook and Instagram lead form and our booking page, who handles it, and how to have it deleted." />
 <meta name="twitter:image" content="https://webrivio.com/assets/og-image.jpg" />
 <meta name="twitter:image:alt" content="Webrivio, a web design studio in Toronto" />
 
@@ -42,13 +42,12 @@
 <link rel="manifest" href="/site.webmanifest" />
 
 <!-- Fonts + CSS -->
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" />
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'" />
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" /></noscript>
+<link rel="preload" href="/assets/fonts/instrumentserif.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/assets/fonts/instrumentserif-italic.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="stylesheet" href="/assets/styles.css" />
 <link rel="stylesheet" href="/assets/enhance.css" />
+<link rel="stylesheet" href="/assets/site.css" />
 <link rel="stylesheet" href="/assets/legal.css" />
 
 <script type="application/ld+json">
@@ -107,7 +106,7 @@
     </button>
   </div>
 </nav>
-<div class="nav-drawer" id="nav-drawer" role="dialog" aria-modal="true" aria-label="Menu" aria-hidden="true">
+<nav class="nav-drawer" id="nav-drawer" aria-label="Menu" inert>
   <a href="/services">Services</a>
   <a href="/process">Process</a>
   <a href="/case-studies">Work</a>
@@ -115,17 +114,17 @@
   <a href="/contact">Contact</a>
   <a class="drawer-cta" href="/contact">Start a project</a>
   <span class="drawer-meta"><a href="tel:+14374941295">(437) 494-1295</a> &middot; <a href="mailto:hello@webrivio.com">hello@webrivio.com</a></span>
-</div>
+</nav>
 
 <main id="main">
 
 <header class="page-head container">
   <span class="eyebrow">Legal · Privacy</span>
-  <h1 class="reveal-mask"><span>Your data, <em class="it">plainly put.</em></span></h1>
-  <p class="lede reveal">We are a small design studio, not an ad network. There are three ways your information reaches us: the form on this site, the lead form on our Facebook and Instagram ads, and our booking page. This page says exactly what each one collects, who else touches it, where in the world it ends up, and how to make us delete it.</p>
+  <h1 class="page-title"><span>Your data, <em class="it">plainly put.</em></span></h1>
+  <p class="lede page-lede">We are a small design studio, not an ad network. There are three ways your information reaches us: the form on this site, the lead form on our Facebook and Instagram ads, and our booking page. This page says exactly what each one collects, who else touches it, where in the world it ends up, and how to make us delete it.</p>
 
   <div class="page-head-meta">
-    <div><span class="tiny-mono">Last updated</span><span class="v">July 21, 2026</span></div>
+    <div><span class="tiny-mono">Last updated</span><span class="v">November 27, 2026</span></div>
     <div><span class="tiny-mono">Applies to</span><span class="v">webrivio.com, ads &amp; bookings</span></div>
     <div><span class="tiny-mono">Privacy law</span><span class="v">PIPEDA (Canada)</span></div>
     <div><span class="tiny-mono">Questions</span><span class="v">hello@webrivio.com</span></div>
@@ -195,7 +194,7 @@
       <p>Our booking page runs on Google Calendar. To hold a slot it asks for your first name, last name, email address and phone number. Booking creates an event in our calendar, sends a confirmation and reminder by email to both of us, and generates a Google Meet link for the call. Anyone with the link can open the booking page, so treat it as public. You do not need a Google account to book, or to join the call, and we do not record or transcribe our calls.</p>
 
       <h3>Ordinary technical information</h3>
-      <p>When any browser loads this site, our host and our analytics record the usual technical details: the page requested, approximate region, device and browser type, referring page, and the IP address the request came from. The typefaces on this site are served by Google Fonts, so Google also receives your IP address when a page loads.</p>
+      <p>When any browser loads this site, our host and our analytics record the usual technical details: the page requested, approximate region, device and browser type, referring page, and the IP address the request came from. The typefaces are served from our own host, so loading a page does not send your IP address to a font service.</p>
       <p>The analytics side of that is aggregated and cookieless. The server logs are not; they record individual requests, including the IP address. But they exist to serve you the pages and keep the site online, and we do not use either to work out who you are.</p>
     </section>
 
@@ -216,7 +215,7 @@
 
       <ul>
         <li><strong>HubSpot</strong> is our CRM: it holds your inquiry as a contact record so we do not lose track of it. Leads from our ads are copied into it automatically, because we connected the two: you do not do anything to trigger that, and connecting the two can also copy across leads from the previous 90 days, so an inquiry you sent before we had a CRM may have landed in it too. HubSpot stores the record on our behalf and acts only on our instructions; it does not get to use your information for its own purposes. If you want that record changed or gone, ask us, not HubSpot.</li>
-        <li><strong>Google.</strong> We run on Google Workspace, so your inquiry sits in a Gmail inbox. The booking page, the calendar entry, the confirmation emails and the Meet link are all Google's too. The typefaces this site is set in are served from Google Fonts too, which is how Google comes to see your IP address even if you never contact us. Google processes all of it under the terms that apply to our Workspace account and its own <a href="https://policies.google.com/privacy" rel="noopener">privacy policy</a>. Joining a Meet call means Google handles the technical side of the call: your connection, device and the display name you join under. Calls are encrypted in transit. They are not recorded.</li>
+        <li><strong>Google.</strong> We run on Google Workspace, so your inquiry sits in a Gmail inbox. The booking page, the calendar entry, the confirmation emails and the Meet link are all Google's too. Google processes all of it under the terms that apply to our Workspace account and its own <a href="https://policies.google.com/privacy" rel="noopener">privacy policy</a>. Joining a Meet call means Google handles the technical side of the call: your connection, device and the display name you join under. Calls are encrypted in transit. They are not recorded.</li>
         <li><strong>FormSubmit (formsubmit.co)</strong> handles the form on this website only. The form does not post to our own server; it posts to FormSubmit, a third-party form-delivery service based in the United States, which forwards your submission to our inbox. Prefer not to use it? Email us directly instead.</li>
         <li><strong>Vercel</strong> hosts this site and processes standard server request data, including your IP address, in order to serve you the pages and keep the site online.</li>
       </ul>
@@ -302,18 +301,14 @@
 
 </main>
 
-<footer role="contentinfo">
-  <div class="container">
-    <div class="foot-grid">
+<!-- ============ FOOTER (Rejouice) ============ -->
+<footer class="ft" role="contentinfo">
+  <div class="sx-in">
+    <div class="ft-top">
       <div>
-        <div class="foot-brand-row">
-          <img class="mark" src="/assets/logo.png" alt="Webrivio" width="30" height="30" />
-          <span class="wordmark"><em>Webrivio</em></span>
-        </div>
-        <p style="color: var(--ink-soft); max-width: 38ch;">
-          A Toronto web design studio for small businesses that want to look and perform like the best in their market.
-        </p>
-        <p class="tiny-mono" style="margin-top: 24px;">Toronto &amp; the GTA · Backed by Summer Company (Ontario)</p>
+        <p class="ft-tag">Websites that <span class="it">earn</span> their keep.</p>
+        <p class="ft-about">Webrivio is a Toronto web design studio run by Rudra Garg and Ayzah Ashraf. We build custom websites for small businesses across Toronto and the GTA, from $499, live 48 hours after we have your content and payment.</p>
+        <div class="ft-contact"><a href="mailto:hello@webrivio.com">hello@webrivio.com</a><a href="tel:+14374941295">(437) 494-1295</a></div>
       </div>
       <div>
         <h2>Sitemap</h2>
@@ -337,21 +332,22 @@
       <div>
         <h2>Elsewhere</h2>
         <ul>
-          <li><a href="mailto:hello@webrivio.com">hello@webrivio.com</a></li>
-          <li><a href="tel:+14374941295">(437) 494-1295</a></li>
           <li><a href="https://www.linkedin.com/company/webrivio/" rel="noopener">LinkedIn</a></li>
+          <li><a href="/privacy">Privacy</a></li>
         </ul>
       </div>
     </div>
-    <div class="foot-big reveal" aria-hidden="true"><em class="it">Priv</em>acy<span style="color: var(--accent-glow);">.</span></div>
-    <div class="foot-bottom">
-      <span>&copy; <span id="y2">2026</span> Webrivio · <a href="/privacy">Privacy</a></span>
-      <span><a href="/contact">Currently taking on new projects</a></span>
+  </div>
+  <div class="ft-word" aria-hidden="true"><span class="it">Web</span>rivio<span style="color: var(--accent-glow);">.</span></div>
+  <div class="sx-in">
+    <div class="ft-bottom">
+      <span>&copy; <span id="y">2026</span> Webrivio · Toronto &amp; the GTA · Backed by Summer Company (Ontario)</span>
+      <a href="/contact">Currently taking on new projects</a>
     </div>
   </div>
 </footer>
 
-<script>document.getElementById('y2').textContent=new Date().getFullYear();</script>
+
 <script src="/assets/app.js" defer></script>
 <script>window.si=window.si||function(){(window.siq=window.siq||[]).push(arguments);};</script>
 <script defer src="https://cdn.vercel-insights.com/v1/speed-insights/script.js"></script>

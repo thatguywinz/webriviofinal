@@ -42,14 +42,14 @@
 <link rel="manifest" href="/site.webmanifest" />
 
 <!-- Fonts + CSS -->
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" />
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'" />
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" /></noscript>
+<link rel="preload" href="/assets/fonts/instrumentserif.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/assets/fonts/instrumentserif-italic.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="stylesheet" href="/assets/styles.css" />
 <link rel="stylesheet" href="/assets/enhance.css" />
-<link rel="stylesheet" href="/assets/orbit.css" />
+<link rel="stylesheet" href="/assets/orbit.css" media="print" onload="this.media='all'" />
+<noscript><link rel="stylesheet" href="/assets/orbit.css" /></noscript>
+<link rel="stylesheet" href="/assets/site.css" />
 
 <!-- Page-local CSS. Two jobs only:
      1. LCP — the hero no longer waits on app.js. Its entrance is pure CSS and the
@@ -60,14 +60,14 @@
   .hero-copy .hero-eyebrow,
   .hero-copy .lede,
   .hero-copy .hero-actions,
-  .hero-copy .trust-row,
-  .hero-copy .hero-note { animation: heroRise .8s var(--ease-out) both; }
+  .hero-copy .trust-row { animation: heroRise .8s var(--ease-out) both; }
   .hero-copy .hero-eyebrow { animation-delay: .04s; }
-  .hero-copy .lede        { animation-delay: .16s; }
+  /* the lede is the mobile LCP: it lifts into place but never starts invisible */
+  .hero-copy .lede        { animation-name: heroLift; animation-delay: 0s; }
   .hero-copy .hero-actions{ animation-delay: .24s; }
   .hero-copy .trust-row   { animation-delay: .32s; }
-  .hero-copy .hero-note   { animation-delay: .40s; }
   @keyframes heroRise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+  @keyframes heroLift { from { transform: translateY(14px); } to { transform: none; } }
 
   /* the H1 is the LCP element — no opacity gate, no JS dependency */
   .hero-copy h1 { opacity: 1; }
@@ -78,8 +78,6 @@
     animation: heroDraw .7s var(--ease-out) 1s both;
   }
   @keyframes heroDraw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
-
-  .hero-copy .hero-note { margin-top: 20px; }
 
   .bullet h3 {
     font-family: var(--sans);
@@ -110,8 +108,7 @@
     .hero-copy .hero-eyebrow,
     .hero-copy .lede,
     .hero-copy .hero-actions,
-    .hero-copy .trust-row,
-    .hero-copy .hero-note { animation: none; }
+    .hero-copy .trust-row { animation: none; }
     .hero-copy .sig-underline .u path { animation: none; stroke-dashoffset: 0; }
   }
 </style>
@@ -134,7 +131,15 @@
       "slogan": "Agency-quality websites without agency prices.",
       "knowsAbout": ["Web design","Website development","Conversion optimization","Local SEO","Small business websites","Toronto web design"],
       "founder": [ { "@id": "https://webrivio.com/#rudra" }, { "@id": "https://webrivio.com/#ayzah" } ],
-      "sameAs": [ "https://www.linkedin.com/company/webrivio/" ]
+      "sameAs": [ "https://www.linkedin.com/company/webrivio/" ],
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "sales",
+        "telephone": "+1-437-494-1295",
+        "email": "hello@webrivio.com",
+        "areaServed": "CA",
+        "availableLanguage": "en"
+      }
     },
     {
       "@type": "ProfessionalService",
@@ -159,6 +164,8 @@
       "makesOffer": {
         "@type": "Offer",
         "name": "Custom small-business website",
+        "seller": { "@id": "https://webrivio.com/#organization" },
+        "itemOffered": { "@type": "Service", "name": "Custom website design and build", "areaServed": "Toronto and the GTA" },
         "priceSpecification": {
           "@type": "PriceSpecification",
           "price": 499, "priceCurrency": "CAD",
@@ -178,8 +185,19 @@
       "inLanguage": "en-CA"
     },
     {
+      "@type": "WebPage",
+      "@id": "https://webrivio.com/#webpage",
+      "url": "https://webrivio.com/",
+      "name": "Web Design Toronto from $499 | Webrivio",
+      "isPartOf": { "@id": "https://webrivio.com/#website" },
+      "about": { "@id": "https://webrivio.com/#organization" },
+      "primaryImageOfPage": { "@type": "ImageObject", "url": "https://webrivio.com/assets/og-image.jpg", "width": 1200, "height": 630 },
+      "inLanguage": "en-CA"
+    },
+    {
       "@type": "Person",
       "@id": "https://webrivio.com/#rudra",
+      "url": "https://webrivio.com/about",
       "name": "Rudra Garg",
       "jobTitle": "Founder & Designer",
       "worksFor": { "@id": "https://webrivio.com/#organization" },
@@ -189,6 +207,7 @@
     {
       "@type": "Person",
       "@id": "https://webrivio.com/#ayzah",
+      "url": "https://webrivio.com/about",
       "name": "Ayzah Ashraf",
       "jobTitle": "Co-founder, Client Relations & Outreach",
       "worksFor": { "@id": "https://webrivio.com/#organization" },
@@ -242,7 +261,7 @@
     </button>
   </div>
 </nav>
-<div class="nav-drawer" id="nav-drawer" role="dialog" aria-modal="true" aria-label="Menu" aria-hidden="true">
+<nav class="nav-drawer" id="nav-drawer" aria-label="Menu" inert>
   <a href="/services">Services</a>
   <a href="/process">Process</a>
   <a href="/case-studies">Work</a>
@@ -250,7 +269,7 @@
   <a href="/contact">Contact</a>
   <a class="drawer-cta" href="/contact">Start a project</a>
   <span class="drawer-meta"><a href="tel:+14374941295">(437) 494-1295</a> &middot; <a href="mailto:hello@webrivio.com">hello@webrivio.com</a></span>
-</div>
+</nav>
 
 <main id="main">
 
@@ -292,7 +311,7 @@
       <span class="trust-sep" aria-hidden="true"></span>
       <span class="trust-item" role="listitem">
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
-        Live in 48 hours
+        Live 48h after content
       </span>
       <span class="trust-sep" aria-hidden="true"></span>
       <span class="trust-item" role="listitem">
@@ -301,7 +320,6 @@
       </span>
     </div>
 
-    <p class="tiny-mono hero-note">The 48-hour clock starts once we have your content and payment</p>
   </div>
 </header>
 
@@ -333,42 +351,54 @@
       <h2 id="work-title">Selected <span class="it">work</span></h2>
     </div>
 
-    <ol class="orbit-list" aria-label="Client builds">
-        <li data-build="lawfirm"><a href="/case-studies#lawfirm"><span class="n">01</span><span class="t">Law firm</span></a></li>
-        <li data-build="hypnotist"><a href="/case-studies#hypnotist"><span class="n">02</span><span class="t">Hypnotist</span></a></li>
-        <li data-build="training"><a href="/case-studies#training"><span class="n">03</span><span class="t">Training charity</span></a></li>
-        <li data-build="homeservices"><a href="/case-studies#homeservices"><span class="n">04</span><span class="t">Home services</span></a></li>
-        <li data-build="roofing-v2"><a href="/case-studies#roofing"><span class="n">05</span><span class="t">Roofing</span></a></li>
-        <li data-build="cleaning"><a href="/case-studies#cleaning"><span class="n">06</span><span class="t">Cleaning</span></a></li>
-        <li data-build="salon-v2"><a href="/case-studies#salon"><span class="n">07</span><span class="t">Hair salon</span></a></li>
-        <li data-build="foodbank"><a href="/case-studies#foodbank"><span class="n">08</span><span class="t">Food bank</span></a></li>
+    <ol class="orbit-list" aria-label="Selected builds">
+        <li data-build="lawfirm"><a href="/case-studies#lawfirm" data-case="lawfirm"><span class="n">01</span><span class="t">Law firm</span></a></li>
+        <li data-build="hypnotist"><a href="/case-studies#hypnotist" data-case="hypnotist"><span class="n">02</span><span class="t">Hypnotist</span></a></li>
+        <li data-build="waxing"><a href="/case-studies#waxing" data-case="waxing"><span class="n">03</span><span class="t">Waxing studio</span></a></li>
+        <li data-build="hearing"><a href="/case-studies#hearing" data-case="hearing"><span class="n">04</span><span class="t">Hearing clinic</span></a></li>
+        <li data-build="barber"><a href="/case-studies#barber" data-case="barber"><span class="n">05</span><span class="t">Barbershop</span></a></li>
+        <li data-build="burger"><a href="/case-studies#burger" data-case="burger"><span class="n">06</span><span class="t">Burger shop</span></a></li>
+        <li data-build="yoga"><a href="/case-studies#yoga" data-case="yoga"><span class="n">07</span><span class="t">Hot yoga</span></a></li>
+        <li data-build="therapy"><a href="/case-studies#therapy" data-case="therapy"><span class="n">08</span><span class="t">Men's therapy</span></a></li>
+        <li data-build="pho"><a href="/case-studies#pho" data-case="pho"><span class="n">09</span><span class="t">Vietnamese kitchen</span></a></li>
+        <li data-build="massage"><a href="/case-studies#massage" data-case="massage"><span class="n">10</span><span class="t">Massage spa</span></a></li>
+        <li data-build="renovation"><a href="/case-studies#renovation" data-case="renovation"><span class="n">11</span><span class="t">Contractor</span></a></li>
+        <li data-build="roofing-v2"><a href="/case-studies#roofing" data-case="roofing"><span class="n">12</span><span class="t">Roofing</span></a></li>
     </ol>
     <ul class="orbit-meta" aria-hidden="true">
-        <li>Toronto · Rebuild</li>
-        <li>Brampton · New build</li>
-        <li>Toronto · New build</li>
-        <li>Toronto · New build</li>
-        <li>Muskoka · Rebuild</li>
-        <li>Waterloo · Rebuild</li>
-        <li>Keremeos, BC · New build</li>
-        <li>Toronto · New build</li>
+        <li>Toronto</li>
+        <li>Brampton</li>
+        <li>Edmonton, AB</li>
+        <li>Greater Toronto</li>
+        <li>Bonnyville, AB</li>
+        <li>Hamilton, ON</li>
+        <li>Oakville, ON</li>
+        <li>Toronto</li>
+        <li>Red Deer County, AB</li>
+        <li>West Vancouver, BC</li>
+        <li>Holland Landing, ON</li>
+        <li>Muskoka, ON</li>
     </ul>
 
     <div class="orbit-reel">
-      <a href="/case-studies#lawfirm"><span class="shot"><picture><source srcset="/assets/work/lawfirm-desk.webp" type="image/webp" /><img src="/assets/work/lawfirm-desk.jpg" alt="A Toronto law firm's website in black and gold" width="1440" height="900" loading="lazy" decoding="async" /></picture></span><span class="cap"><b>Law firm</b><span>Toronto · Rebuild</span></span></a>
-      <a href="/case-studies#hypnotist"><span class="shot"><picture><source srcset="/assets/work/hypnotist-desk.webp" type="image/webp" /><img src="/assets/work/hypnotist-desk.jpg" alt="A hypnotist's website drawn as a comic book cover" width="1440" height="900" loading="lazy" decoding="async" /></picture></span><span class="cap"><b>Hypnotist</b><span>Brampton · New build</span></span></a>
-      <a href="/case-studies#training"><span class="shot"><picture><source srcset="/assets/work/training-desk.webp" type="image/webp" /><img src="/assets/work/training-desk.jpg" alt="A charity training centre's website in deep green and amber" width="1440" height="900" loading="lazy" decoding="async" /></picture></span><span class="cap"><b>Training charity</b><span>Toronto · New build</span></span></a>
-      <a href="/case-studies#homeservices"><span class="shot"><picture><source srcset="/assets/work/homeservices-desk.webp" type="image/webp" /><img src="/assets/work/homeservices-desk.jpg" alt="A home services company's website with a technician photo" width="1440" height="900" loading="lazy" decoding="async" /></picture></span><span class="cap"><b>Home services</b><span>Toronto · New build</span></span></a>
-      <a href="/case-studies#roofing"><span class="shot"><picture><source srcset="/assets/work/roofing-v2-desk.webp" type="image/webp" /><img src="/assets/work/roofing-v2-desk.jpg" alt="A Muskoka roofing company's website with a metal roof over a lake" width="1440" height="900" loading="lazy" decoding="async" /></picture></span><span class="cap"><b>Roofing</b><span>Muskoka · Rebuild</span></span></a>
-      <a href="/case-studies#cleaning"><span class="shot"><picture><source srcset="/assets/work/cleaning-desk.webp" type="image/webp" /><img src="/assets/work/cleaning-desk.jpg" alt="A cleaning company's website in cool light and navy" width="1440" height="900" loading="lazy" decoding="async" /></picture></span><span class="cap"><b>Cleaning</b><span>Waterloo · Rebuild</span></span></a>
-      <a href="/case-studies#salon"><span class="shot"><picture><source srcset="/assets/work/salon-v2-desk.webp" type="image/webp" /><img src="/assets/work/salon-v2-desk.jpg" alt="A hair salon's website with a wood-panelled salon photo" width="1440" height="900" loading="lazy" decoding="async" /></picture></span><span class="cap"><b>Hair salon</b><span>Keremeos, BC · New build</span></span></a>
-      <a href="/case-studies#foodbank"><span class="shot"><picture><source srcset="/assets/work/foodbank-desk.webp" type="image/webp" /><img src="/assets/work/foodbank-desk.jpg" alt="A community food bank's website leading with its opening hours" width="1440" height="900" loading="lazy" decoding="async" /></picture></span><span class="cap"><b>Food bank</b><span>Toronto · New build</span></span></a>
+      <a href="/case-studies#lawfirm" data-case="lawfirm"><span class="shot"><picture><source srcset="/assets/work/lawfirm-desk.webp" type="image/webp" /><img src="/assets/work/lawfirm-desk.jpg" alt="A Toronto law firm's website in black and gold" width="1440" height="900" loading="lazy" decoding="async" /></picture></span><span class="cap"><b>Law firm</b><span>Toronto</span></span></a>
+      <a href="/case-studies#hypnotist" data-case="hypnotist"><span class="shot"><picture><source srcset="/assets/work/hypnotist-desk.webp" type="image/webp" /><img src="/assets/work/hypnotist-desk.jpg" alt="A hypnotist's website drawn as a comic book cover" width="1440" height="900" loading="lazy" decoding="async" /></picture></span><span class="cap"><b>Hypnotist</b><span>Brampton</span></span></a>
+      <a href="/case-studies#waxing" data-case="waxing"><span class="shot"><picture><source srcset="/assets/work/waxing-desk.webp" type="image/webp" /><img src="/assets/work/waxing-desk.jpg" alt="Flat violet poster hero with huge black serif type and a yellow drip shape" width="1440" height="900" loading="lazy" decoding="async" /></picture></span><span class="cap"><b>Waxing studio</b><span>Edmonton, AB</span></span></a>
+      <a href="/case-studies#hearing" data-case="hearing"><span class="shot"><picture><source srcset="/assets/work/hearing-desk.webp" type="image/webp" /><img src="/assets/work/hearing-desk.jpg" alt="Warm photo hero with a light serif headline and a thin audiogram line" width="1440" height="900" loading="lazy" decoding="async" /></picture></span><span class="cap"><b>Hearing clinic</b><span>Greater Toronto</span></span></a>
+      <a href="/case-studies#barber" data-case="barber"><span class="shot"><picture><source srcset="/assets/work/barber-desk.webp" type="image/webp" /><img src="/assets/work/barber-desk.jpg" alt="Dark, warm hot-towel shave scene with cream serif type and an arched photo" width="1440" height="900" loading="lazy" decoding="async" /></picture></span><span class="cap"><b>Barbershop</b><span>Bonnyville, AB</span></span></a>
+      <a href="/case-studies#burger" data-case="burger"><span class="shot"><picture><source srcset="/assets/work/burger-desk.webp" type="image/webp" /><img src="/assets/work/burger-desk.jpg" alt="Dark page with a smash burger photo and chalk-white slab type" width="1440" height="900" loading="lazy" decoding="async" /></picture></span><span class="cap"><b>Burger shop</b><span>Hamilton, ON</span></span></a>
+      <a href="/case-studies#yoga" data-case="yoga"><span class="shot"><picture><source srcset="/assets/work/yoga-desk.webp" type="image/webp" /><img src="/assets/work/yoga-desk.jpg" alt="Dim candlelit yoga room under a tall serif headline" width="1440" height="900" loading="lazy" decoding="async" /></picture></span><span class="cap"><b>Hot yoga</b><span>Oakville, ON</span></span></a>
+      <a href="/case-studies#therapy" data-case="therapy"><span class="shot"><picture><source srcset="/assets/work/therapy-desk.webp" type="image/webp" /><img src="/assets/work/therapy-desk.jpg" alt="Olive green hero with a serif headline and a mountain badge" width="1440" height="900" loading="lazy" decoding="async" /></picture></span><span class="cap"><b>Men's therapy</b><span>Toronto</span></span></a>
+      <a href="/case-studies#pho" data-case="pho"><span class="shot"><picture><source srcset="/assets/work/pho-desk.webp" type="image/webp" /><img src="/assets/work/pho-desk.jpg" alt="Red halftone market scene behind cream and red poster type" width="1440" height="900" loading="lazy" decoding="async" /></picture></span><span class="cap"><b>Vietnamese kitchen</b><span>Red Deer County, AB</span></span></a>
+      <a href="/case-studies#massage" data-case="massage"><span class="shot"><picture><source srcset="/assets/work/massage-desk.webp" type="image/webp" /><img src="/assets/work/massage-desk.jpg" alt="Dark plum page with a glowing treatment room photo" width="1440" height="900" loading="lazy" decoding="async" /></picture></span><span class="cap"><b>Massage spa</b><span>West Vancouver, BC</span></span></a>
+      <a href="/case-studies#renovation" data-case="renovation"><span class="shot"><picture><source srcset="/assets/work/renovation-desk.webp" type="image/webp" /><img src="/assets/work/renovation-desk.jpg" alt="Huge wide capital letters on light stone with a photo inside them" width="1440" height="900" loading="lazy" decoding="async" /></picture></span><span class="cap"><b>Contractor</b><span>Holland Landing, ON</span></span></a>
+      <a href="/case-studies#roofing" data-case="roofing"><span class="shot"><picture><source srcset="/assets/work/roofing-v2-desk.webp" type="image/webp" /><img src="/assets/work/roofing-v2-desk.jpg" alt="A Muskoka roofing company's website with a metal roof over a lake" width="1440" height="900" loading="lazy" decoding="async" /></picture></span><span class="cap"><b>Roofing</b><span>Muskoka, ON</span></span></a>
     </div>
 
     <div class="orbit-foot">
-      <span class="tiny-mono">Every build here belongs to a paying client</span>
+      <span class="tiny-mono">Tap any build to open the case file</span>
       <div class="acts">
-        <a class="btn btn-ghost" href="/case-studies"><span>See the case studies</span></a>
+        <a class="btn btn-ghost" href="/case-studies"><span>See all the work</span></a>
         <a class="btn btn-primary" href="/contact" data-magnetic="0.25">
           <span>Start a project</span>
           <svg class="arrow" viewBox="0 0 18 10" fill="none" aria-hidden="true"><path d="M1 5h16m-5-4 5 4-5 4" stroke="currentColor" stroke-width="1.4"/></svg>
@@ -378,385 +408,177 @@
   </div>
 </section>
 
-<!-- ============ THE UNSEEN COST ============ -->
-<section class="section-pad tight" id="cost" data-atm="0.2" aria-labelledby="problem-title">
-  <div class="container">
-    <div class="section-label">
-      <span class="num">(02)</span>
-      <span class="kind">The unseen cost</span>
-    </div>
-
-    <div class="leak-wrap">
-      <aside class="leak-meter reveal">
-        <span class="leak-eyebrow">Illustrative: the monthly leak</span>
-        <div class="funnel" aria-hidden="true">
-          <svg class="funnel-svg" viewBox="0 0 260 300" preserveAspectRatio="xMidYMid meet">
-            <defs>
-              <linearGradient id="funnelG" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stop-color="#7BA4FF"/>
-                <stop offset="1" stop-color="#7FE3FF"/>
-              </linearGradient>
-              <linearGradient id="funnelFill" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stop-color="rgba(127,164,255,0.16)"/>
-                <stop offset="1" stop-color="rgba(127,227,255,0.04)"/>
-              </linearGradient>
-            </defs>
-            <!-- funnel body: a clean, rounded intake tapering to a leaking neck -->
-            <path class="funnel-fill" d="M28 32 H232 L150 186 V240 H110 V186 Z"/>
-            <path class="funnel-outline" d="M28 32 H232 L150 186 V240 H110 V186 Z"/>
-            <!-- chamber dividers, following the taper -->
-            <line class="funnel-divider" x1="60" y1="92" x2="200" y2="92"/>
-            <line class="funnel-divider" x1="91" y1="150" x2="169" y2="150"/>
-            <!-- soft glow at the drain -->
-            <ellipse class="funnel-drain" cx="130" cy="240" rx="20" ry="5"/>
-            <!-- chamber labels -->
-            <text class="funnel-label" x="130" y="66" text-anchor="middle">VISITORS</text>
-            <text class="funnel-label" x="130" y="124" text-anchor="middle">DOUBT</text>
-            <text class="funnel-label" x="130" y="176" text-anchor="middle">GONE</text>
-          </svg>
-          <div class="funnel-drips" aria-hidden="true"></div>
+<!-- ============ WHAT WE DO + HIGHLIGHTS (Rejouice statement, Lusion ribbon) ============ -->
+<div class="ribbon-host">
+  <svg class="ribbon" viewBox="0 0 1440 2000" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M -60 300 C 260 140, 560 420, 420 720 S 140 1180, 560 1300 S 1320 1120, 1400 1560 S 980 1900, 1500 1990" vector-effect="non-scaling-stroke"/></svg>
+  <section class="sx" id="intro" data-atm="0.3" aria-labelledby="intro-title">
+    <div class="sx-in">
+      <span class="lbl">What we do</span>
+      <h2 class="statement" id="intro-title" data-lines style="margin-top: 28px;">We design and build websites for Toronto small businesses that want to look like the best in their market, <span class="dim">and get the calls to match.</span></h2>
+      <div class="rule-row">
+        <span>Web design studio · Toronto &amp; the GTA</span>
+        <div>
+          <p>Every site is designed from scratch, built by hand and made for the phone first. You talk to the people who build it, and the price is agreed in writing before anything starts.</p>
+          <a class="u-link" href="/process">How we work <span class="ar" aria-hidden="true">&#8599;</span></a>
         </div>
-        <div class="leak-exit">
-          <div class="leak-amount"><span class="cur">$</span><span data-count-to="1840" data-count-comma="1" data-count-dur="2200">1,840</span><span class="per">/mo*</span></div>
-          <p class="leak-sub">A rough estimate of the leads a slow, unconvincing site lets slip each month. Money you already paid to attract.</p>
-        </div>
-        <p class="leak-disc">*Illustrative estimate. Your number depends on traffic and close rate.</p>
-      </aside>
-
-      <div class="leak-list">
-        <h2 class="split-heading reveal" id="problem-title" style="font-size:clamp(34px,4.4vw,68px); margin-bottom:36px;">
-          A bad website doesn't just <span class="bad">look dated</span>.
-          It quietly <span class="good">loses you money</span> every week.
-        </h2>
-        <div class="bullet-list" data-stagger>
-          <div class="bullet reveal">
-            <span class="bullet-num">01</span>
-            <div>
-              <span class="bullet-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle pathLength="1" cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/><path pathLength="1" d="M12 7v5l3 2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
-              <h3>Visitors decide before they read a word</h3>
-              <p>Most people give a website a few seconds. If it loads slowly or looks like a template, they hit back and call whoever is next on the list.</p>
-            </div>
-          </div>
-          <div class="bullet reveal">
-            <span class="bullet-num">02</span>
-            <div>
-              <span class="bullet-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path pathLength="1" d="M3 5h18l-7 8v5l-4 2v-7L3 5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span>
-              <h3>Ad spend leaks straight through</h3>
-              <p>Every Google click costs real money. If the site doesn't turn those clicks into calls, you're paying to send customers to whoever they find next.</p>
-            </div>
-          </div>
-          <div class="bullet reveal">
-            <span class="bullet-num">03</span>
-            <div>
-              <span class="bullet-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path pathLength="1" d="M3 12l4-4 4 3 3-3 4 3 3-2M3 12v4l4 3 4-2 3 2 4-3 3 1v-3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-              <h3>You lose the trust war before hello</h3>
-              <p>In service industries the website is the first handshake. A site that looks cheap makes your quote feel expensive before you've said a word.</p>
-            </div>
-          </div>
-          <div class="bullet reveal">
-            <span class="bullet-num">04</span>
-            <div>
-              <span class="bullet-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path pathLength="1" d="M4 10v4h3l7 4V6l-7 4H4Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path pathLength="1" d="M18 9a4 4 0 0 1 0 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
-              <h3>Your reputation outgrows your presence</h3>
-              <p>You've earned the reviews, the referrals, the work. The website is where a new customer goes to double-check all of it, and it should hold up.</p>
-            </div>
-          </div>
-        </div>
-        <p class="reveal" style="margin-top: 32px; color: var(--mute);">Want the actual numbers behind this? Read <a href="/website-cost-toronto" style="color: var(--accent-glow);">what a website really costs in Toronto</a>.</p>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- ============ WHAT WE BUILD ============ -->
-<section class="section-pad tight" style="padding-top: 40px;" data-atm="0.25" aria-labelledby="services-title">
-  <div class="container">
-    <div class="section-label">
-      <span class="num">(03)</span>
-      <span class="kind">What we build</span>
-    </div>
-
-    <h2 class="display reveal" id="services-title" style="max-width: 19ch; margin-bottom: 26px;">
-      Toronto web design, <span class="it">purpose-built</span> to convert.
-    </h2>
-    <p class="lede reveal" style="max-width: 54ch; margin-bottom: 60px;">
-      The price is agreed before we start, from $499, and your site goes live in 48 hours once we have your content and payment.
-    </p>
-
-    <div class="services-grid">
-      <article class="service-card wide reveal">
-        <div>
-          <span class="service-num">01 / Flagship</span>
-          <h3 style="margin-top: 24px;">Custom <span class="it">5-page</span><br/>website design</h3>
-          <p>Home, services, about, portfolio, contact. Designed from scratch around your business, your audience, and the action you want every visitor to take.</p>
-        </div>
-        <span class="card-schematic" aria-hidden="true"><svg viewBox="0 0 96 96" fill="none">
-          <rect pathLength="1" x="14" y="18" width="50" height="60" rx="3" stroke="currentColor" stroke-width="1.6"/>
-          <path pathLength="1" d="M24 34h22M24 44h30M24 54h16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-          <path pathLength="1" d="M64 48 78 34l6 6-14 14-8 2 2-8Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-        </svg></span>
-        <div class="tags">
-          <span class="tag">Bespoke design</span>
-          <span class="tag">Figma → Code</span>
-          <span class="tag">CMS-ready</span>
-        </div>
-      </article>
-
-      <article class="service-card tall reveal">
-        <div>
-          <span class="service-num">02 / Core</span>
-          <h3 style="margin-top: 24px;"><span class="it">Conversion</span> architecture</h3>
-          <p>Every section has a job. We order the page so proof lands before the ask and the next step is obvious the whole way down.</p>
-        </div>
-        <span class="card-schematic" aria-hidden="true"><svg viewBox="0 0 96 96" fill="none">
-          <path pathLength="1" d="M26 20h44L56 37v11l-16 7V37L26 20Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-          <rect pathLength="1" x="30" y="62" width="36" height="20" rx="3" stroke="currentColor" stroke-width="1.6"/>
-          <path pathLength="1" d="M48 55v7M38 72h20" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-        </svg></span>
-        <div class="tags">
-          <span class="tag">Lead capture</span>
-          <span class="tag">Quote flow</span>
-          <span class="tag">A/B ready</span>
-          <span class="tag">Analytics</span>
-        </div>
-      </article>
-
-      <article class="service-card reveal">
-        <div>
-          <span class="service-num">03 / Mobile</span>
-          <h3 style="margin-top: 24px;"><span class="it">Phone-first</span> build</h3>
-          <p>Most of your traffic reads the site on a phone. We design for the thumb first, then scale up.</p>
-        </div>
-        <span class="card-schematic" aria-hidden="true"><svg viewBox="0 0 96 96" fill="none">
-          <rect pathLength="1" x="33" y="14" width="30" height="60" rx="6" stroke="currentColor" stroke-width="1.6"/>
-          <path pathLength="1" d="M44 20h8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-          <path pathLength="1" d="M37 52a17 17 0 0 0 22 0" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-          <circle pathLength="1" cx="48" cy="64" r="3" stroke="currentColor" stroke-width="1.6"/>
-        </svg></span>
-        <div class="tags">
-          <span class="tag">Responsive</span>
-          <span class="tag">Fast LCP</span>
-        </div>
-      </article>
-
-      <article class="service-card reveal">
-        <div>
-          <span class="service-num">04 / SEO</span>
-          <h3 style="margin-top: 24px;">Local <span class="it">SEO</span> foundation</h3>
-          <p>Clean semantics, schema, and Core Web Vitals in the green, so Google takes you seriously across Toronto and the GTA.</p>
-        </div>
-        <span class="card-schematic" aria-hidden="true"><svg viewBox="0 0 96 96" fill="none">
-          <path pathLength="1" d="M48 16c8 0 12 6 12 13 0 9-12 21-12 21S36 38 36 29c0-7 4-13 12-13Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-          <circle pathLength="1" cx="48" cy="29" r="4" stroke="currentColor" stroke-width="1.6"/>
-          <path pathLength="1" d="M28 66h40M28 74h26" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-        </svg></span>
-        <div class="tags">
-          <span class="tag">Schema</span>
-          <span class="tag">Local markup</span>
-        </div>
-      </article>
-
-      <article class="service-card reveal">
-        <div>
-          <span class="service-num">05 / Care</span>
-          <h3 style="margin-top: 24px;">Hosting<br/>&amp; <span class="it">support</span></h3>
-          <p>Managed hosting, security, monthly updates, and a human who answers when something breaks.</p>
-        </div>
-        <span class="card-schematic" aria-hidden="true"><svg viewBox="0 0 96 96" fill="none">
-          <path pathLength="1" d="M48 16 70 24v16c0 16-11 26-22 32-11-6-22-16-22-32V24l22-8Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-          <path pathLength="1" d="M34 47h8l4-9 6 15 4-6h6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg></span>
-        <div class="tags">
-          <span class="tag">Optional</span>
-          <span class="tag">Monthly</span>
-        </div>
-      </article>
-    </div>
-
-    <div style="margin-top: 48px; display: flex; justify-content: flex-end;">
-      <a class="btn btn-ghost reveal" href="/services">
-        <span>All services &amp; pricing</span>
-        <svg class="arrow" viewBox="0 0 18 10" fill="none" aria-hidden="true"><path d="M1 5h16m-5-4 5 4-5 4" stroke="currentColor" stroke-width="1.4"/></svg>
+  <section class="sx sx--tight" id="highlights" data-atm="0.35" aria-labelledby="hl-title" style="padding-top: 0;">
+    <div class="sx-in">
+      <div class="head-row"><h2 id="hl-title">Highlights</h2><a href="/case-studies">See all the work <span class="ar" aria-hidden="true">&#8599;</span></a></div>
+      <a class="hl" href="/case-studies#barber" data-case="barber">
+        <div class="hl-frame"><picture><source srcset="/assets/work/barber-desk.webp" type="image/webp" /><img src="/assets/work/barber-desk.jpg" alt="A barbershop's website with a dark, warm hot-towel shave scene and cream serif type" width="1440" height="900" loading="lazy" decoding="async" /></picture></div>
+        <div class="hl-cap"><b>Hot towel, <span class="it">slow scroll</span>.</b><span>Barbershop<br/>Bonnyville, AB</span></div>
       </a>
+      <div class="split2">
+        <a class="panel" href="/case-studies#yoga" data-case="yoga"><picture><source srcset="/assets/work/yoga-scroll.webp" type="image/webp" /><img src="/assets/work/yoga-scroll.jpg" alt="A hot yoga studio's website with a dim candlelit room under a tall serif headline" width="1024" height="2914" loading="lazy" decoding="async" /></picture><span class="panel-cap"><b>Hot yoga</b><span>Oakville, ON</span></span></a>
+        <a class="panel" href="/case-studies#hearing" data-case="hearing"><picture><source srcset="/assets/work/hearing-scroll.webp" type="image/webp" /><img src="/assets/work/hearing-scroll.jpg" alt="A hearing clinic's website with a warm photo hero and a light serif headline" width="1024" height="2914" loading="lazy" decoding="async" /></picture><span class="panel-cap"><b>Hearing clinic</b><span>Greater Toronto</span></span></a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ============ THE UNSEEN COST (light switch · Apple stat · Linear FIGs) ============ -->
+<section class="sx sx--light" id="cost" data-atm="0.2" data-leak aria-labelledby="problem-title">
+  <div class="sx-in">
+    <span class="lbl">The unseen cost</span>
+    <div class="cost-grid">
+      <div class="stat">
+        <small>Illustrative: the monthly leak</small>
+        <b>$<span data-leak-to="1840">1,840</span><sup>/mo*</sup></b>
+        <span>A rough guess at the leads a slow, forgettable site lets slip each month.</span>
+      </div>
+      <h2 class="twotone" id="problem-title">A bad website doesn't just look dated. <span class="dim">It quietly sends the calls you already paid for to whoever is next on the list.</span></h2>
+    </div>
+    <div class="figs" style="--n:3; margin-top: clamp(56px, 7vw, 96px);" data-stagger>
+      <div class="fig"><span class="fig-n">FIG 0.1</span><div class="fig-art"><svg viewBox="0 0 220 180" aria-hidden="true" focusable="false"><polygon points="110.0,61.7 213.1,121.2 110.0,180.7 6.9,121.2"/><polygon points="6.9,128.0 110.0,187.5 110.0,180.7 6.9,121.2"/><polygon points="213.1,128.0 110.0,187.5 110.0,180.7 213.1,121.2"/><ellipse cx="110" cy="108" rx="62" ry="36"/><ellipse cx="110" cy="108" rx="40" ry="23" class="acc"/><path d="M110 108 L140 92 M110 108 L110 82" class="acc"/></svg></div><h3>People decide in seconds</h3><p>If the page is slow or looks like a template, they hit back and call whoever is next.</p></div>
+      <div class="fig"><span class="fig-n">FIG 0.2</span><div class="fig-art"><svg viewBox="0 0 220 180" aria-hidden="true" focusable="false"><polygon points="110.0,3.9 213.1,63.4 110.0,122.9 6.9,63.4"/><polygon points="6.9,68.5 110.0,128.0 110.0,122.9 6.9,63.4"/><polygon points="213.1,68.5 110.0,128.0 110.0,122.9 213.1,63.4"/><polygon points="110.0,71.9 154.2,97.4 110.0,122.9 65.8,97.4"/><polygon points="65.8,102.5 110.0,128.0 110.0,122.9 65.8,97.4"/><polygon points="154.2,102.5 110.0,128.0 110.0,122.9 154.2,97.4"/><polygon points="110.0,94.0 124.7,102.5 110.0,111.0 95.3,102.5" class="acc"/><polygon points="95.3,128.0 110.0,136.5 110.0,111.0 95.3,102.5"/><polygon points="124.7,128.0 110.0,136.5 110.0,111.0 124.7,102.5"/><line x1="110.0" y1="9.0" x2="110.0" y2="71.9"/><line x1="213.1" y1="68.5" x2="154.2" y2="97.4"/><line x1="6.9" y1="68.5" x2="65.8" y2="97.4"/><line x1="110.0" y1="128.0" x2="110.0" y2="122.9"/></svg></div><h3>Ad money walks straight through</h3><p>Every Google click costs you. If it doesn't turn into a call, you paid to send someone to a competitor.</p></div>
+      <div class="fig"><span class="fig-n">FIG 0.3</span><div class="fig-art"><svg viewBox="0 0 220 180" aria-hidden="true" focusable="false"><polygon points="65.8,68.5 82.0,77.8 52.6,94.8 36.4,85.5"/><polygon points="36.4,102.5 52.6,111.8 52.6,94.8 36.4,85.5"/><polygon points="82.0,94.8 52.6,111.8 52.6,94.8 82.0,77.8"/><polygon points="90.9,64.2 107.1,73.6 77.6,90.6 61.4,81.2"/><polygon points="61.4,117.0 77.6,126.3 77.6,90.6 61.4,81.2"/><polygon points="107.1,109.3 77.6,126.3 77.6,90.6 107.1,73.6"/><polygon points="115.9,60.0 132.1,69.3 102.6,86.3 86.4,77.0"/><polygon points="86.4,131.4 102.6,140.8 102.6,86.3 86.4,77.0"/><polygon points="132.1,123.8 102.6,140.8 102.6,86.3 132.1,69.3"/><polygon points="140.9,55.8 157.1,65.1 127.7,82.1 111.5,72.8"/><polygon points="111.5,145.8 127.7,155.2 127.7,82.1 111.5,72.8"/><polygon points="157.1,138.2 127.7,155.2 127.7,82.1 157.1,65.1"/><polygon points="165.9,51.5 182.1,60.9 152.7,77.9 136.5,68.5" class="acc"/><polygon points="136.5,160.3 152.7,169.7 152.7,77.9 136.5,68.5"/><polygon points="182.1,152.7 152.7,169.7 152.7,77.9 182.1,60.9"/></svg></div><h3>Your reputation outgrows your site</h3><p>You earned the reviews and referrals. The website is where a new customer checks all of it, so it has to hold up.</p></div>
+    </div>
+    <p class="stat-note">*Illustrative estimate. Your number depends on your traffic and close rate. Want real numbers? <a href="/website-cost-toronto" style="color: var(--blue); text-decoration: underline; text-underline-offset: 3px;">What a website really costs in Toronto</a>.</p>
+  </div>
+</section>
+
+<!-- ============ WHAT WE BUILD (Apple tile rail) ============ -->
+<section class="sx sx--light sx--tight" id="build" data-atm="0.25" aria-labelledby="services-title" style="padding-top: 0;">
+  <div class="sx-in">
+    <div class="lrow" style="border-top: 1px solid var(--border); padding-bottom: clamp(28px, 4vw, 48px);">
+      <div class="lrow-t"><span class="lbl">What we build</span><h2 class="big-h2" id="services-title" data-lines>Everything the site needs. <span class="it">Nothing</span> it doesn't.</h2></div>
+      <div class="lrow-c"><p>From $499, and the number is agreed in writing before we start. Your site goes live 48 hours after we have your content and payment.</p><a class="u-link" href="/services" style="margin-top:0">All services and pricing <span class="ar" aria-hidden="true">&#8599;</span></a></div>
+    </div>
+    <div class="tiles-wrap">
+      <ul class="tiles" aria-label="What every build includes">
+        <li class="tile"><div class="tile-top"><small>01 · The site</small><h3>Designed from scratch</h3><p>No template underneath. Built around your business and the one thing you want visitors to do.</p></div><div class="tile-vis"><picture><source srcset="/assets/work/waxing-desk.webp" type="image/webp" /><img src="/assets/work/waxing-desk.jpg" alt="A waxing studio's website in bold violet and yellow" width="1440" height="900" loading="lazy" decoding="async" /></picture></div></li>
+        <li class="tile"><div class="tile-top"><small>02 · The order</small><h3>Every section has a job</h3><p>Proof before the ask, the next step always obvious, and calling you the easiest thing on the page.</p></div><div class="tile-vis"><picture><source srcset="/assets/work/burger-desk.webp" type="image/webp" /><img src="/assets/work/burger-desk.jpg" alt="A burger shop's website with a large call-to-order button" width="1440" height="900" loading="lazy" decoding="async" /></picture></div></li>
+        <li class="tile"><div class="tile-top"><small>03 · The phone</small><h3>Built for the thumb</h3><p>Most visitors are on a phone, so we design that screen first, with call and book always in reach.</p></div><div class="tile-vis"><div class="ph-row"><img src="/assets/work/therapy-phone.webp" alt="A therapy practice's website on a phone" width="390" height="844" loading="lazy" decoding="async" /><img src="/assets/work/hypnotist-phone.webp" alt="A hypnotist's comic-book website on a phone" width="390" height="844" loading="lazy" decoding="async" /><img src="/assets/work/barber-phone.webp" alt="A barbershop's website on a phone" width="390" height="844" loading="lazy" decoding="async" /></div></div></li>
+        <li class="tile"><div class="tile-top"><small>04 · Google</small><h3>Local SEO, built in</h3><p>Clean code, proper business markup and fast pages, so Google knows what you do and where.</p></div><div class="tile-vis"><svg viewBox="0 0 220 180" aria-hidden="true" focusable="false"><polygon points="110.0,56.6 227.8,124.6 110.0,192.6 -7.8,124.6"/><polygon points="-7.8,128.0 110.0,196.0 110.0,192.6 -7.8,124.6"/><polygon points="227.8,128.0 110.0,196.0 110.0,192.6 227.8,124.6"/><ellipse cx="110" cy="128" rx="70" ry="40"/><ellipse cx="110" cy="128" rx="40" ry="23"/><path class="acc" d="M110 126 C 96 104, 88 92, 88 80 a22 22 0 0 1 44 0 c0 12 -8 24 -22 46Z"/><circle class="acc" cx="110" cy="80" r="7"/></svg><div class="tile-chips"><span>North York</span><span>Scarborough</span><span>Etobicoke</span><span>Mississauga</span><span>Vaughan</span></div></div></li>
+        <li class="tile"><div class="tile-top"><small>05 · After launch</small><h3>Hosting and a person</h3><p>Optional and month to month. When something breaks, the person who built your site picks up.</p></div><div class="tile-vis"><svg viewBox="0 0 220 180" aria-hidden="true" focusable="false"><polygon points="110.0,63.4 213.1,122.9 110.0,182.4 6.9,122.9"/><polygon points="6.9,128.0 110.0,187.5 110.0,182.4 6.9,122.9"/><polygon points="213.1,128.0 110.0,187.5 110.0,182.4 213.1,122.9"/><path class="acc" d="M110 30 L150 46 V80 C150 108 132 124 110 136 C88 124 70 108 70 80 V46 Z"/><path d="M92 84 L106 98 L130 70"/></svg></div></li>
+      </ul>
+      <div class="tiles-nav"><button type="button" data-tiles-prev aria-label="Previous"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M10 3 5 8l5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" data-tiles-next aria-label="Next"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m6 3 5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
     </div>
   </div>
 </section>
 
-<!-- ============ PROOF ============ -->
-<section class="section-pad" style="padding-top: 20px;" data-atm="0.3" aria-labelledby="proof-title">
-  <div class="container">
-    <div class="section-label">
-      <span class="num">(04)</span>
-      <span class="kind">The proof</span>
-    </div>
-
-    <h2 class="display reveal" id="proof-title" style="max-width: 16ch; margin-bottom: 56px;">
-      Built to a <span class="it">measurable</span> standard.
-    </h2>
-
-    <div class="proof-gauges">
-      <div class="gauge-card reveal">
-        <div class="gauge" data-gauge="97">
-          <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="track" cx="60" cy="60" r="54"/><circle class="val" cx="60" cy="60" r="54"/></svg>
-          <div class="gauge-center"><span class="n"><span data-count-to="97" data-count-dur="1700">97</span><span class="u">/100</span></span></div>
-        </div>
-        <div class="g-label">Lighthouse target</div>
-        <div class="g-note">What we build to (≥95)</div>
-      </div>
-
-      <div class="gauge-card reveal">
-        <div class="gauge" data-gauge="99.9">
-          <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="track" cx="60" cy="60" r="54"/><circle class="val" cx="60" cy="60" r="54"/></svg>
-          <div class="gauge-center"><span class="n"><span data-count-to="99.9" data-count-dec="1" data-count-dur="1700">99.9</span><span class="u">%</span></span></div>
-        </div>
-        <div class="g-label">Uptime target</div>
-        <div class="g-note">Hosting SLA target</div>
-      </div>
-
-      <div class="gauge-card reveal">
-        <div class="gauge">
-          <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="track" cx="60" cy="60" r="54"/></svg>
-          <div class="glyph">48h</div>
-        </div>
-        <div class="g-label">Live in</div>
-        <div class="g-note">From content + payment</div>
-      </div>
-
-      <div class="gauge-card reveal">
-        <div class="gauge">
-          <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="track" cx="60" cy="60" r="54"/></svg>
-          <div class="glyph">100%</div>
-        </div>
-        <div class="g-label">Ownership</div>
-        <div class="g-note">You keep the code</div>
-      </div>
-    </div>
-
-    <!-- Niches marquee (honest: a few categories we design for, not client logos) -->
-    <div class="logo-strip reveal" aria-hidden="true">
-      <p class="logo-strip-head">Who we build for across Toronto and the GTA. Yours fits right in.</p>
-      <div class="logo-track">
-        <span class="logo-chip"><svg viewBox="0 0 24 24" fill="none"><path d="m3 11 9-7 9 7M5 10v10h14V10" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span>Roofing</span></span>
-        <span class="logo-chip"><svg viewBox="0 0 24 24" fill="none"><path d="M4 8h12v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V8Zm12 1h2a2 2 0 0 1 0 4h-2M6 3v2M10 3v2M14 3v2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Cafés &amp; Tea</span></span>
-        <span class="logo-chip"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3c3 0 4 2 4 5 0 4-1 13-4 13s-4-9-4-13c0-3 1-5 4-5Z" stroke="currentColor" stroke-width="1.6"/></svg><span>Dental</span></span>
-        <span class="logo-chip"><svg viewBox="0 0 24 24" fill="none"><path d="M12 21s-7-5-7-11a7 7 0 0 1 14 0c0 6-7 11-7 11Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span>Medspa</span></span>
-        <span class="logo-chip"><svg viewBox="0 0 24 24" fill="none"><path d="M5 8l1-3h12l1 3M4 8h16v3a3 3 0 0 1-3 3v6H7v-6a3 3 0 0 1-3-3V8Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span>Retail</span></span>
-        <span class="logo-chip"><svg viewBox="0 0 24 24" fill="none"><path d="M6 6v12M18 6v12M6 12h12M3 9v6M21 9v6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>Fitness</span></span>
-        <span class="logo-chip"><svg viewBox="0 0 24 24" fill="none"><path d="m14 3 4 4-9 9-4 1 1-4 8-8ZM3 21h18" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span>Contractors</span></span>
-        <span class="logo-chip"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2v20M5 9c0-3 3-5 7-5M19 13c0 4-3 6-7 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>Landscaping</span></span>
-      </div>
-    </div>
-
-    <!-- Founder / human moment (photo-free: the brand mark is the visual) -->
-    <div class="founder reveal">
-      <div class="founder-mark" aria-hidden="true">
-        <img src="/assets/logo.png" alt="" width="88" height="88" />
-      </div>
-      <div>
-        <blockquote>“We take a handful of projects at a time on purpose. When something breaks, a <span class="it">human answers</span>, and it's the same person who built your site.”</blockquote>
-        <div class="sig">Rudra Garg, Founder &amp; Designer · <a href="/about">Meet the studio</a></div>
-      </div>
+<!-- ============ HOW IT WORKS (Rejouice "at a glance", pinned horizontally on desktop) ============ -->
+<section class="sx sx--tight how" id="how" data-atm="0.35" aria-labelledby="how-title">
+  <div class="sx-in how-head">
+    <span class="lbl">How it works</span>
+    <h2 class="big-h2" id="how-title" data-lines>Four steps. <span class="it">One</span> is yours.</h2>
+  </div>
+  <div class="glance">
+    <ol class="glance-track">
+      <li class="gcard"><span class="gcard-when">Day one</span><span class="gcard-n" data-n="01" aria-hidden="true"></span><div><h3>Tell us about <span class="it">it</span></h3><p>Fill in the short form. We reply within one business day.</p></div></li>
+      <li class="gcard"><span class="gcard-when">15 to 20 minutes</span><span class="gcard-n" data-n="02" aria-hidden="true"></span><div><h3>A quick <span class="it">fit call</span></h3><p>Free. We talk through what you need, and you get the price in writing at the call.</p></div></li>
+      <li class="gcard"><span class="gcard-when">Your part</span><span class="gcard-n" data-n="03" aria-hidden="true"></span><div><h3>Send your <span class="it">content</span></h3><p>Your logo, photos and details, plus payment. That's the moment the 48-hour clock starts.</p></div></li>
+      <li class="gcard"><span class="gcard-when">48 hours later</span><span class="gcard-n" data-n="04" aria-hidden="true"></span><div><h3>You're <span class="it">live</span></h3><p>We design, build and launch. The code is yours to keep.</p></div></li>
+    </ol>
+  </div>
+  <div class="sx-in">
+    <div class="rule-row">
+      <span>No discovery phase. No sales sequence.</span>
+      <div><p>You talk to the person who builds the site, and you know the price before anything starts.</p><a class="u-link" href="/process">See the full process <span class="ar" aria-hidden="true">&#8599;</span></a></div>
     </div>
   </div>
 </section>
 
-<!-- ============ WHY WEBRIVIO ============ -->
-<section class="section-pad tight" data-atm="0.2" aria-labelledby="why-title">
-  <div class="container">
-    <div class="section-label">
-      <span class="num">(05)</span>
-      <span class="kind">Why Webrivio</span>
+<!-- ============ WHO YOU GET (light) ============ -->
+<section class="sx sx--light" id="people" data-atm="0.3" aria-labelledby="people-title">
+  <div class="sx-in">
+    <span class="lbl">Who you get</span>
+    <h2 class="visually-hidden" id="people-title">Who builds your website</h2>
+    <figure class="quote-fig">
+      <blockquote class="statement statement--wide" data-lines>&ldquo;We take a handful of projects at a time on purpose. When something breaks, <span class="it">a person answers</span>, and it's the same person who built your site.&rdquo;</blockquote>
+      <figcaption class="rule-row"><span>Rudra Garg, Founder &amp; Designer</span><div><p>Two people, both named on this page, and that is the whole studio. Nothing gets outsourced.</p><a class="u-link" href="/about">Meet the studio <span class="ar" aria-hidden="true">&#8599;</span></a></div></figcaption>
+    </figure>
+    <div class="founders" style="margin-top: clamp(48px, 6vw, 80px);">
+      <div class="founder-card"><picture><source srcset="/assets/team/rudra-garg.webp" type="image/webp" /><img src="/assets/team/rudra-garg.jpg" alt="Rudra Garg, founder and designer of Webrivio" width="800" height="800" loading="lazy" decoding="async" /></picture><div class="founder-cap"><div><b>Rudra Garg</b><span>Founder &amp; Designer</span></div><a href="https://www.linkedin.com/in/rudgarg/" rel="noopener">LinkedIn</a></div></div>
+      <div class="founder-card"><picture><source srcset="/assets/team/ayzah-ashraf.webp" type="image/webp" /><img src="/assets/team/ayzah-ashraf.jpg" alt="Ayzah Ashraf, co-founder of Webrivio" width="800" height="800" loading="lazy" decoding="async" /></picture><div class="founder-cap"><div><b>Ayzah Ashraf</b><span>Client Relations &amp; Outreach</span></div><a href="https://www.linkedin.com/in/ayzah-ashraf-91668937a/" rel="noopener">LinkedIn</a></div></div>
     </div>
-
-    <div style="max-width: 56ch; margin-bottom: 56px;">
-      <h2 class="display reveal" id="why-title" style="margin-bottom: 28px;">
-        Not a freelancer.<br/>
-        Not a <span class="it">template mill.</span>
-      </h2>
-      <p class="lede reveal">
-        We live in a narrow middle: the taste and polish of a brand studio, at a price a Toronto
-        small business can actually say yes to. We started Webrivio after watching designers
-        charge five figures and hand back a template.
-      </p>
-    </div>
-
-    <div class="compare reveal">
-      <div class="compare-col">
-        <h3>The cheap guy</h3>
-        <span class="compare-price">$ · template builder</span>
-        <ul class="compare-list">
-          <li class="no"><svg viewBox="0 0 24 24" fill="none"><path d="M18 6 6 18M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Looks like everyone else</li>
-          <li class="no"><svg viewBox="0 0 24 24" fill="none"><path d="M18 6 6 18M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Breaks on the next update</li>
-          <li class="no"><svg viewBox="0 0 24 24" fill="none"><path d="M18 6 6 18M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Vanishes after launch</li>
-          <li class="no"><svg viewBox="0 0 24 24" fill="none"><path d="M18 6 6 18M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>You're renting, not owning</li>
-        </ul>
-      </div>
-      <div class="compare-col mid">
-        <svg class="mid-outline" preserveAspectRatio="none" aria-hidden="true"><rect x="0" y="0" width="100%" height="100%" rx="22" ry="22" pathLength="1"/></svg>
-        <h3>Webrivio</h3>
-        <span class="compare-price">From $499 · bespoke, fast</span>
-        <ul class="compare-list">
-          <li class="yes"><svg viewBox="0 0 24 24" fill="none"><path d="M20 6 9 17l-5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Designed from scratch for you</li>
-          <li class="yes"><svg viewBox="0 0 24 24" fill="none"><path d="M20 6 9 17l-5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Engineered to convert</li>
-          <li class="yes"><svg viewBox="0 0 24 24" fill="none"><path d="M20 6 9 17l-5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Live in 48 hours*</li>
-          <li class="yes"><svg viewBox="0 0 24 24" fill="none"><path d="M20 6 9 17l-5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>You own the code, forever</li>
-        </ul>
-      </div>
-      <div class="compare-col">
-        <h3>The big agency</h3>
-        <span class="compare-price">$$$$ · 6-month timeline</span>
-        <ul class="compare-list">
-          <li class="no"><svg viewBox="0 0 24 24" fill="none"><path d="M18 6 6 18M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Five-figure invoices</li>
-          <li class="no"><svg viewBox="0 0 24 24" fill="none"><path d="M18 6 6 18M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Endless meetings</li>
-          <li class="no"><svg viewBox="0 0 24 24" fill="none"><path d="M18 6 6 18M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>You're the smallest account</li>
-          <li class="no"><svg viewBox="0 0 24 24" fill="none"><path d="M18 6 6 18M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Built for enterprise, not Main St.</li>
-        </ul>
-      </div>
-    </div>
-
-    <p class="tiny-mono compare-note reveal">*48 hours from the moment we have your content and payment</p>
-  </div>
-</section>
-
-<!-- ============ FINAL CTA ============ -->
-<section class="section-pad tight" data-atm="0.6" aria-labelledby="cta-title">
-  <div class="container">
-    <div class="cta-block">
-      <span class="eyebrow" style="color: var(--accent-glow); justify-content: center; margin-bottom: 32px;">Ready when you are</span>
-      <h2 id="cta-title">
-        <span class="reveal-mask"><span>Your next customer is</span></span><br/>
-        <span class="reveal-mask"><span>already <em class="it">looking</em>.</span></span>
-      </h2>
-      <p class="lede reveal">Give them a website worth choosing, from $499, live in 48 hours.</p>
-      <div class="cta-actions reveal">
-        <a class="btn btn-primary" href="/contact" data-magnetic="0.25">
-          <span>Start a project</span>
-          <svg class="arrow" viewBox="0 0 18 10" fill="none" aria-hidden="true"><path d="M1 5h16m-5-4 5 4-5 4" stroke="currentColor" stroke-width="1.4"/></svg>
-        </a>
-        <a class="btn btn-ghost" href="tel:+14374941295">
-          <span>(437) 494-1295</span>
-        </a>
-      </div>
-      <p class="tiny-mono reveal" style="margin-top:28px; color:var(--mute);">The 48-hour clock starts once we have your content and payment · We reply within one business day</p>
+    <div class="stats" style="--n:3; margin-top: clamp(64px, 8vw, 112px);">
+      <div class="stat"><b><span data-count="97">97</span><sup>/100</sup></b><span>Lighthouse target we build every site to</span></div>
+      <div class="stat"><b><span data-count="99.9">99.9</span><sup>%</sup></b><span>Uptime target on our managed hosting</span></div>
+      <div class="stat"><b><span data-count="100">100</span><sup>%</sup></b><span>Of the code is yours, from day one</span></div>
     </div>
   </div>
 </section>
 
+<!-- ============ WHY WEBRIVIO (Linear hairline columns) ============ -->
+<section class="sx" id="why" data-atm="0.25" aria-labelledby="why-title">
+  <div class="sx-in">
+    <div class="lrow" style="border-top: 0; padding-top: 0;">
+      <div class="lrow-t"><span class="lbl">Why Webrivio</span><h2 class="big-h2" id="why-title" data-lines>Not a freelancer. Not a <span class="it">template mill.</span></h2></div>
+      <div class="lrow-c"><p>We sit in the middle on purpose: the care of a design studio, at a price a Toronto small business can actually say yes to. We started Webrivio after watching owners pay four figures for a template.</p></div>
+    </div>
+    <div class="vs" data-stagger>
+      <div class="vs-col"><h3>The cheap guy</h3><small>$ · template builder</small><ul><li>Looks like everyone else</li><li>Breaks on the next update</li><li>Gone after launch</li><li>You're renting, not owning</li></ul></div>
+      <div class="vs-col us"><h3>Webrivio</h3><small>From $499 · custom, fast</small><ul><li>Designed from scratch for you</li><li>Built to bring in calls</li><li>Live 48h after your content*</li><li>You own the code, for good</li></ul></div>
+      <div class="vs-col"><h3>The big agency</h3><small>$$$$ · 6-month timeline</small><ul><li>Five-figure invoices</li><li>Endless meetings</li><li>You're the smallest account</li><li>Built for enterprise, not Main St.</li></ul></div>
+    </div>
+    <p class="stat-note">*48 hours from the moment we have your content and payment</p>
+  </div>
+</section>
+
+<!-- ============ FINALE (Rejouice "Get to know us") ============ -->
+<section class="sx sx--light fin" data-atm="0.6" aria-labelledby="cta-title">
+  <div class="sx-in">
+    <span class="lbl" style="justify-content:center">Ready when you are</span>
+    <h2 class="fin-h" id="cta-title" data-lines>Your next customer is already looking.</h2>
+    <a class="fin-link" href="/contact">Start a <span class="it">project</span></a>
+    <p>From $499, live 48 hours after we have your content and payment. We reply within one business day, then a free 15-20 minute fit call where you get the price in writing.</p>
+    <div class="fin-meta"><a href="tel:+14374941295">(437) 494-1295</a><a href="mailto:hello@webrivio.com">hello@webrivio.com</a><span>We reply within one business day</span></div>
+  </div>
+</section>
+
+<!-- ============ CASE-FILE MODAL (filled from /case-studies by motion.js) ============ -->
+<dialog class="case-modal" data-lenis-prevent aria-labelledby="case-modal-title" aria-label="Case file">
+  <div class="case-modal-panel">
+    <div class="case-modal-top">
+      <span class="tiny-mono">Case file</span>
+      <button class="case-close" type="button" data-case-close aria-label="Close the case file">
+        <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 2l12 12M14 2 2 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="case-modal-body"></div>
+    <div class="case-modal-foot">
+      <a class="btn btn-ghost" href="/case-studies" data-case-full><span>Open on the work page</span></a>
+      <div class="acts">
+        <a class="btn btn-primary" href="/contact"><span>Start a project</span><svg class="arrow" viewBox="0 0 18 10" fill="none" aria-hidden="true"><path d="M1 5h16m-5-4 5 4-5 4" stroke="currentColor" stroke-width="1.4"/></svg></a>
+      </div>
+    </div>
+  </div>
+</dialog>
 </main>
 
-<!-- ============ FOOTER ============ -->
-<footer role="contentinfo">
-  <div class="container">
-    <div class="foot-grid">
+<!-- ============ FOOTER (Rejouice) ============ -->
+<footer class="ft" role="contentinfo">
+  <div class="sx-in">
+    <div class="ft-top">
       <div>
-        <div class="foot-brand-row">
-          <img class="mark" src="/assets/logo.png" alt="Webrivio" width="30" height="30" />
-          <span class="wordmark"><em>Webrivio</em></span>
-        </div>
-        <p style="color: var(--ink-soft); max-width: 38ch;">
-          A Toronto web design studio for small businesses that want to look and perform like the best in their market.
-        </p>
-        <p class="tiny-mono" style="margin-top: 24px;">Toronto &amp; the GTA · Backed by Summer Company (Ontario)</p>
+        <p class="ft-tag">Websites that <span class="it">earn</span> their keep.</p>
+        <p class="ft-about">Webrivio is a Toronto web design studio run by Rudra Garg and Ayzah Ashraf. We build custom websites for small businesses across Toronto and the GTA, from $499, live 48 hours after we have your content and payment.</p>
+        <div class="ft-contact"><a href="mailto:hello@webrivio.com">hello@webrivio.com</a><a href="tel:+14374941295">(437) 494-1295</a></div>
       </div>
       <div>
         <h2>Sitemap</h2>
@@ -780,19 +602,21 @@
       <div>
         <h2>Elsewhere</h2>
         <ul>
-          <li><a href="mailto:hello@webrivio.com">hello@webrivio.com</a></li>
-          <li><a href="tel:+14374941295">(437) 494-1295</a></li>
           <li><a href="https://www.linkedin.com/company/webrivio/" rel="noopener">LinkedIn</a></li>
+          <li><a href="/privacy">Privacy</a></li>
         </ul>
       </div>
     </div>
-    <div class="foot-big reveal" aria-hidden="true"><em class="it">Web</em>rivio<span style="color: var(--accent-glow);">.</span></div>
-    <div class="foot-bottom">
-      <span>&copy; <span id="y2">2026</span> Webrivio · <a href="/privacy">Privacy</a></span>
-      <span><a href="/contact">Currently taking on new projects</a></span>
+  </div>
+  <div class="ft-word" aria-hidden="true"><span class="it">Web</span>rivio<span style="color: var(--accent-glow);">.</span></div>
+  <div class="sx-in">
+    <div class="ft-bottom">
+      <span>&copy; <span id="y">2026</span> Webrivio · Toronto &amp; the GTA · Backed by Summer Company (Ontario)</span>
+      <a href="/contact">Currently taking on new projects</a>
     </div>
   </div>
 </footer>
+
 
 <!-- sticky mobile CTA -->
 <div class="mobile-cta" aria-hidden="false">
@@ -802,7 +626,6 @@
   <a class="m-start" href="/contact">Start a project</a>
 </div>
 
-<script>document.getElementById('y2').textContent=new Date().getFullYear();</script>
 
 <!-- baseline interactions (works with no libs) -->
 <script src="/assets/app.js" defer></script>
@@ -814,6 +637,7 @@
 <script src="/assets/vendor/ScrollTrigger.min.js" defer></script>
 <script src="/assets/enhance.js" defer></script>
 <script src="/assets/orbit.js" defer></script>
+<script src="/assets/motion.js" defer></script>
 <!-- lazy WebGL hero (self-skips on reduced-motion / low-power / no-WebGL) -->
 <script src="/assets/hero.js" defer></script>
 
