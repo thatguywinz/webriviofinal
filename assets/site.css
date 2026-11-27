@@ -125,7 +125,7 @@
 }
 .hl-cap b { font-family: var(--serif); font-weight: 400; font-size: clamp(28px, 4vw, 64px); line-height: 1; letter-spacing: -0.02em; }
 .hl-cap b .it { font-style: italic; }
-.hl-cap span { font-family: var(--mono); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; text-align: right; }
+.hl-cap > span { font-family: var(--mono); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; text-align: right; }
 .hl:hover .hl-frame img { transform: scale(1.025); transition: transform 1.2s var(--ease-out); }
 
 /* 2-up panels */
@@ -136,7 +136,7 @@
 .panel:hover img { transform: scale(1.03); }
 .panel-cap { position: absolute; left: 0; right: 0; bottom: 22px; z-index: 2; text-align: center; display: grid; gap: 6px; }
 .panel-cap b { font-family: var(--serif); font-weight: 400; font-size: clamp(26px, 2.6vw, 40px); line-height: 1; }
-.panel-cap span { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(255,255,255,0.86); }
+.panel-cap > span { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(255,255,255,0.86); }
 @media (max-width: 760px) { .split2 { grid-template-columns: 1fr; } .panel { aspect-ratio: 4 / 4.4; } }
 
 /* ---------- Apple stats ---------- */
