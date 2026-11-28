@@ -137,7 +137,7 @@
           "name": "Do I own the website?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes, completely. You get the finished site, its full source code, and every account that runs it (hosting, domain, analytics), set up in your name from day one. There is no proprietary builder, no licence fee, and no export charge, so any developer can pick the site up after us. Host it anywhere you want, move it whenever you want. Nothing is locked to us."
+            "text": "Yes, completely. You get the finished site and every account that runs it (hosting, domain, analytics), set up in your name from day one. There is no licence fee and no export charge. Host it anywhere you want, move it whenever you want. Nothing is locked to us."
           }
         }
       ]
@@ -151,7 +151,6 @@
 </head>
 <body data-page="guide">
 
-<canvas id="atm-canvas" aria-hidden="true"></canvas>
 <div class="atm-grid" aria-hidden="true"></div>
 
 <a class="skip-link" href="#main">Skip to content</a>
@@ -172,6 +171,7 @@
       <a href="/contact">Contact</a>
     </div>
     <a class="nav-cta" href="/contact">Start a project <span aria-hidden="true">&rarr;</span></a>
+    <a class="nav-menu-nojs" href="#site-menu">Menu</a>
     <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-drawer">
       <span></span><span></span><span></span>
     </button>
@@ -276,7 +276,7 @@
           <p>The subscription is the small number. Your time is the real one. You choose the template, fight the editor, write every line of copy, and then find out the mobile layout broke. If you enjoy that work, this is genuinely the cheapest way to get online. If your hours have any value at all, a couple of lost weekends usually costs more than hiring someone.</p>
 
           <h3>Freelancers</h3>
-          <p>A good freelancer gives you something custom in the mid four figures. The risk is variance: you are buying one person's taste, availability, and definition of "finished". Before you pay a deposit, ask for three sites they built that are still live today, and ask in writing who owns the code when it ships.</p>
+          <p>A good freelancer gives you something custom in the mid four figures. The risk is variance: you are buying one person's taste, availability, and definition of "finished". Before you pay a deposit, ask for three sites they built that are still live today, and ask in writing who owns the site when it ships.</p>
 
           <h3>Agencies</h3>
           <p>An agency invoice pays for the people you never meet: the account manager, the strategist, the project coordinator, the office lease. If you are a brand with ten stakeholders and a brand book, that structure earns its keep. If you are <a href="/roofing-website-design-toronto">a roofer with a phone number and six service pages</a>, most of what you are buying is overhead.</p>
@@ -340,7 +340,7 @@
           <p>We publish the number because of how the studio started. We kept meeting small businesses who had paid four figures and received a template with their logo dropped into the corner. That is the whole reason we exist, so here is exactly what makes $499 possible, and what it does not cover.</p>
 
           <ul>
-            <li><strong>Two people, no overhead.</strong> There is no account manager, no sales team, and no office lease. Rudra designs and builds; Ayzah handles client relations and outreach. That is <a href="/about">the entire company</a>, and overhead is the biggest line on most agency invoices.</li>
+            <li><strong>A small team, no overhead.</strong> There is no account manager, no sales team, and no office lease. The people you talk to are <a href="/about">the entire company</a>, and overhead is the biggest line on most agency invoices.</li>
             <li><strong>A deliberately narrow scope.</strong> We build marketing websites for small businesses: a focused set of pages built to get the phone to ring. We do not take on custom web applications, and we do not pretend to.</li>
             <li><strong>An efficient process.</strong> We reuse the parts nobody sees: the build system, the performance work, the accessibility pass. The parts you look at are designed for your business from scratch.</li>
             <li><strong>A grant covered our startup costs.</strong> We are backed by a $3,000 Summer Company grant from the Province of Ontario, so we never had to price a loan repayment into a client's first invoice.</li>
@@ -356,8 +356,8 @@
 
         <section id="ownership">
           <h2>Do you <span class="it">own it</span>? Yes.</h2>
-          <p>Completely. When the build is finished you get the site and the source code (a GitHub repository or the raw files, whichever suits you) and you can host it wherever you like. Nothing is locked to us. There is no monthly fee holding your own website hostage, and if you would rather not think about hosting at all, we offer managed hosting as an option you can decline.</p>
-          <p>This is worth confirming with anyone you hire, because it is not the default. A site built inside a proprietary builder usually cannot leave that builder. Some agencies keep the code, which means leaving them means starting over. Ask the question before you pay, not after.</p>
+          <p>Completely. When the build is finished the site is yours, and you can host it wherever you like. Nothing is locked to us. There is no monthly fee holding your own website hostage, and if you would rather not think about hosting at all, we offer managed hosting as an option you can decline.</p>
+          <p>This is worth confirming with anyone you hire, because it is not the default. A site built inside a proprietary builder usually cannot leave that builder. Some agencies keep the site, so leaving them means starting over. Ask the question before you pay, not after.</p>
         </section>
 
         <section id="faq">
@@ -385,7 +385,7 @@
             </details>
             <details>
               <summary><h3>Do I own the website?</h3></summary>
-              <p>Yes, completely. You get the finished site, its full source code, and every account that runs it (hosting, domain, analytics), set up in your name from day one. There is no proprietary builder, no licence fee, and no export charge, so any developer can pick the site up after us. Host it anywhere you want, move it whenever you want. Nothing is locked to us.</p>
+              <p>Yes, completely. You get the finished site and every account that runs it (hosting, domain, analytics), set up in your name from day one. There is no licence fee and no export charge. Host it anywhere you want, move it whenever you want. Nothing is locked to us.</p>
             </details>
           </div>
         </section>
@@ -409,7 +409,7 @@
 </main>
 
 <!-- ============ FOOTER (Rejouice) ============ -->
-<footer class="ft" role="contentinfo">
+<footer class="ft" id="site-menu" role="contentinfo">
   <div class="sx-in">
     <div class="ft-top">
       <div>
@@ -463,8 +463,6 @@
 </div>
 
 <script src="/assets/app.js" defer></script>
-<script src="/assets/atmosphere.js" defer></script>
-<script src="/assets/vendor/lenis.min.js" defer></script>
 <script src="/assets/vendor/gsap.min.js" defer></script>
 <script src="/assets/vendor/ScrollTrigger.min.js" defer></script>
 <script src="/assets/enhance.js" defer></script>

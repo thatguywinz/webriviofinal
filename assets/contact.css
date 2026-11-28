@@ -508,3 +508,37 @@ body[data-page="contact"] .faq-section {
   .q-scrollcue span { animation: none; }
   .q-done .q-check svg path { animation: none; stroke-dashoffset: 0; }
 }
+
+/* ============================================================
+   Centred flow (owner, Nov 27): one question at a time in the
+   middle of the screen on every platform, with the title and one
+   line above it. The review list stays left-aligned for scanning.
+   ============================================================ */
+.quote-inner { max-width: 760px; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.q-progress { width: 100%; max-width: 440px; margin-left: auto; margin-right: auto; }
+.q-form { width: 100%; }
+.q-step { align-items: center; max-width: 720px; margin-left: auto; margin-right: auto; }
+.q-index::before { display: none; }
+.q-input, .q-textarea { text-align: center; }
+.q-help { margin-left: auto; margin-right: auto; }
+.q-controls, .q-chips { justify-content: center; }
+.q-review { width: 100%; max-width: 560px; margin-left: auto; margin-right: auto; text-align: left; }
+.q-foot { width: 100%; max-width: 720px; margin-left: auto; margin-right: auto; justify-content: center; gap: 32px; }
+.q-back[hidden] { display: none; }
+.q-done { align-items: center; text-align: center; margin: 0 auto; }
+
+/* the direct route */
+.direct { display: grid; justify-items: center; gap: 14px; text-align: center; }
+.direct h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(40px, 5.4vw, 76px); line-height: 1; letter-spacing: -0.02em; }
+.direct h2 .it { font-style: italic; color: var(--accent-glow); }
+.direct-sub { color: var(--ink-soft); max-width: 44ch; font-size: 16px; }
+.direct-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 20px; }
+.direct-links a { display: grid; gap: 6px; min-width: 280px; padding: 22px 30px; border: 1px solid var(--border-strong); border-radius: 20px; background: var(--surface); transition: border-color .25s var(--ease), transform .25s var(--ease-out); }
+.direct-links a:hover { border-color: var(--accent-glow); transform: translateY(-2px); }
+.direct-links .k { font-family: var(--mono); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent-glow); }
+.direct-links .v { font-family: var(--serif); font-size: clamp(24px, 2.4vw, 32px); line-height: 1.1; color: var(--ink); }
+.direct-note { margin-top: 10px; font-family: var(--mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--mute); }
+@media (max-width: 560px) {
+  .direct-links { width: 100%; }
+  .direct-links a { min-width: 0; width: 100%; padding: 18px 22px; }
+}

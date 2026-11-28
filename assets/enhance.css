@@ -5,7 +5,6 @@
    ============================================================ */
 
 /* ---------- Lenis smooth scroll (required hooks) ---------- */
-html.lenis, html.lenis body { height: auto; }
 
 /* ---------- Atmosphere layers 2+3 (drafting grid + aurora wisps) ---------- */
 /* layer 2: drafting grid — 1px lines every 72px, heavier every 360px.

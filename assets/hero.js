@@ -153,12 +153,12 @@
   // Render at a capped, slightly-reduced resolution for performance. The canvas
   // ELEMENT always fills the hero (CSS width/height:100%), so this internal
   // buffer just upscales to cover any window size — even a maximized 4K/ultrawide.
-  const dprCap = (lowMem || lowCpu) ? 1.0 : 1.5;
-  const MAX_W = 2400, MAX_H = 1600; // cap the buffer; CSS stretches it to fill
+  const dprCap = 1.0;
+  const MAX_W = 1400, MAX_H = 900; // cap the buffer; CSS stretches it to fill
   let w = 0, h = 0;
   function resize(){
     const dpr = Math.min(window.devicePixelRatio || 1, dprCap);
-    const scale = 0.85; // internal render scale; CSS upscales — cheap & soft
+    const scale = 0.5; // internal render scale; CSS upscales — cheap & soft
     const cw = canvas.clientWidth || canvas.offsetWidth || window.innerWidth;
     const ch = canvas.clientHeight || canvas.offsetHeight || Math.round(window.innerHeight * 0.9);
     w = Math.max(1, Math.min(MAX_W, Math.floor(cw * dpr * scale)));

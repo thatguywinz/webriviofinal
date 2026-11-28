@@ -39,3 +39,6 @@
 
 # IndexNow helper (the public key file itself IS deployed)
 /.indexnow-key
+
+# Python bytecode from tools/
+__pycache__/

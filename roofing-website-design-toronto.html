@@ -194,7 +194,6 @@
 </head>
 <body data-page="services">
 
-<canvas id="atm-canvas" aria-hidden="true"></canvas>
 <div class="atm-grid" aria-hidden="true"></div>
 
 <a class="skip-link" href="#main">Skip to content</a>
@@ -215,6 +214,7 @@
       <a href="/contact">Contact</a>
     </div>
     <a class="nav-cta" href="/contact">Start a project <span aria-hidden="true">&rarr;</span></a>
+    <a class="nav-menu-nojs" href="#site-menu">Menu</a>
     <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-drawer">
       <span></span><span></span><span></span>
     </button>
@@ -491,7 +491,7 @@
         <div class="avail-card" style="margin-top: 36px;">
           <span class="pulse">Plain terms</span>
           <p class="big"><em>From $499. Live in 48 hours.</em></p>
-          <p class="small">The number moves with what you need, and we tell you what it is before we start. The 48-hour clock starts once your content and payment are in, not when you first email. You own the code and the files, and you can take them anywhere. Full breakdown on <a href="/website-cost-toronto" style="color: var(--accent-glow);">what a website costs in Toronto</a>, or the whole menu on <a href="/services" style="color: var(--accent-glow);">services</a>.</p>
+          <p class="small">The number moves with what you need, and we tell you what it is before we start. The 48-hour clock starts once your content and payment are in, not when you first email. The site is yours, and you can take it anywhere. Full breakdown on <a href="/website-cost-toronto" style="color: var(--accent-glow);">what a website costs in Toronto</a>, or the whole menu on <a href="/services" style="color: var(--accent-glow);">services</a>.</p>
         </div>
       </div>
     </div>
@@ -556,7 +556,7 @@
 </main>
 
 <!-- ============ FOOTER (Rejouice) ============ -->
-<footer class="ft" role="contentinfo">
+<footer class="ft" id="site-menu" role="contentinfo">
   <div class="sx-in">
     <div class="ft-top">
       <div>
@@ -610,8 +610,6 @@
 </div>
 
 <script src="/assets/app.js" defer></script>
-<script src="/assets/atmosphere.js" defer></script>
-<script src="/assets/vendor/lenis.min.js" defer></script>
 <script src="/assets/vendor/gsap.min.js" defer></script>
 <script src="/assets/vendor/ScrollTrigger.min.js" defer></script>
 <script src="/assets/enhance.js" defer></script>

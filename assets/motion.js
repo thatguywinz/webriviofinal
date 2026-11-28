@@ -1,5 +1,5 @@
 /* Webrivio — motion layer (Nov 2026 rebuild). Pairs with assets/site.css.
-   Loads after enhance.js (which owns Lenis + ScrollTrigger registration).
+   Loads after enhance.js (which registers ScrollTrigger).
 
    - Nothing here hides content. Every element is complete in the HTML; motion
      only animates from a softened state while the visitor scrolls. With JS off,
@@ -19,11 +19,13 @@
     let source = null;
     let lastFocus = null;
     let closeTimer = 0;
+    let req = 0;
     const getSource = () => source || (source = fetch('/case-studies', { credentials: 'same-origin' })
       .then((r) => (r.ok ? r.text() : Promise.reject(r.status)))
       .then((t) => new DOMParser().parseFromString(t, 'text/html')));
 
-    const open = (id, trigger) => getSource().then((doc) => {
+    const open = (id, trigger) => { const mine = ++req; return getSource().then((doc) => {
+      if (mine !== req) return;
       const art = doc.getElementById(id);
       if (!art) throw new Error('missing ' + id);
       // a stacked case file keeps its layout in .cf-in; take that, not the sticky shell
@@ -44,18 +46,17 @@
       modal.showModal();
       modal.scrollTop = 0;
       document.documentElement.classList.add('modal-open');
-      if (window.lenis) window.lenis.stop();
       requestAnimationFrame(() => modal.classList.add('is-open'));
       const scr = node.querySelector('.proof-screen');
       if (scr && !reduce) setTimeout(() => scr.classList.add('is-playing'), 400);
-    });
+    }); };
     const close = () => {
       modal.classList.remove('is-open');
       closeTimer = setTimeout(() => { if (modal.open) modal.close(); }, reduce ? 0 : 260);
     };
     modal.addEventListener('close', () => {
+      if (modal.open) return; // reopened before this event landed
       document.documentElement.classList.remove('modal-open');
-      if (window.lenis) window.lenis.start();
       if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
     });
     modal.addEventListener('cancel', (e) => { e.preventDefault(); close(); });
@@ -97,16 +98,32 @@
   if (reduce || !hasST) return;
   const ST = window.ScrollTrigger;
   const desktop = matchMedia('(min-width: 900px)').matches;
+  // one debounced refresh for the whole page (orbit.js and enhance.js never refresh)
+  let rt = 0;
+  const refresh = () => { clearTimeout(rt); rt = setTimeout(() => ST.refresh(), 120); };
+  // the orbit and the kinetic pin are built for the width the page loaded at;
+  // crossing a breakpoint (window resize, tablet rotation) rebuilds the page
+  ['(min-width: 900px)'].forEach((q) => {
+    const mq = matchMedia(q);
+    const onCross = () => { if (!document.documentElement.classList.contains('modal-open')) location.reload(); };
+    if (mq.addEventListener) mq.addEventListener('change', onCross);
+  });
+
+  /* inner-page head art drifts up a touch as the head scrolls away */
+  gsap.utils.toArray('.ph-art').forEach((a) => {
+    gsap.to(a, { yPercent: 18, ease: 'none',
+      scrollTrigger: { trigger: a.closest('.ph') || a, start: 'top top', end: 'bottom top', scrub: true } });
+  });
 
   /* ================= hero hand-off (home) ================= */
   const hero = document.querySelector('.hero');
   const heroCopy = hero && hero.querySelector('.hero-copy');
   if (heroCopy) {
     gsap.to(heroCopy, { yPercent: -14, opacity: 0.12, ease: 'none',
-      scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: 0.6 } });
+      scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } });
     const field = hero.querySelector('.hero-field');
     if (field) gsap.to(field, { scale: 1.12, yPercent: 10, ease: 'none',
-      scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: 0.6 } });
+      scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } });
   }
 
   /* ================= Rejouice line reveal =================
@@ -183,7 +200,7 @@
     path.style.strokeDasharray = len;
     path.style.strokeDashoffset = len;
     gsap.to(path, { strokeDashoffset: 0, ease: 'none',
-      scrollTrigger: { trigger: host, start: 'top 75%', end: 'bottom 60%', scrub: 0.8 } });
+      scrollTrigger: { trigger: host, start: 'top 75%', end: 'bottom 60%', scrub: true } });
   });
 
   /* ================= Rejouice highlight: inset media opens to the frame ================= */
@@ -191,11 +208,11 @@
     const img = f.querySelector('img');
     gsap.fromTo(f, { clipPath: 'inset(10% 12% 10% 12% round 28px)' },
       { clipPath: 'inset(0% 0% 0% 0% round 20px)', ease: 'none',
-        scrollTrigger: { trigger: f, start: 'top 95%', end: 'center 55%', scrub: 0.6 } });
+        scrollTrigger: { trigger: f, start: 'top 95%', end: 'center 55%', scrub: true } });
     if (img) gsap.fromTo(img, { scale: 1.18 }, { scale: 1, ease: 'none',
-      scrollTrigger: { trigger: f, start: 'top bottom', end: 'bottom top', scrub: 0.6 } });
+      scrollTrigger: { trigger: f, start: 'top bottom', end: 'bottom top', scrub: true } });
   });
-  document.querySelectorAll('.panel img, .founder-card img').forEach((img) => {
+  document.querySelectorAll('.panel img').forEach((img) => {
     gsap.fromTo(img, { yPercent: -6, scale: 1.12 }, { yPercent: 6, scale: 1.12, ease: 'none',
       scrollTrigger: { trigger: img.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } });
   });
@@ -211,7 +228,7 @@
   });
 
   /* ================= Linear FIG art draws itself ================= */
-  document.querySelectorAll('.fig-art svg, .tile-vis svg').forEach((svg) => {
+  document.querySelectorAll('.fig-art svg, .tile-vis svg, .kin-art svg').forEach((svg) => {
     const shapes = [...svg.querySelectorAll('path, rect, circle, line, polyline, ellipse')];
     shapes.forEach((s) => { s.setAttribute('pathLength', '1'); s.style.strokeDasharray = '1'; s.style.strokeDashoffset = '1'; });
     gsap.to(shapes, { strokeDashoffset: 0, duration: 1.6, ease: 'power2.inOut', stagger: 0.04,
@@ -235,30 +252,66 @@
     const num = sec.querySelector('[data-leak-to]');
     if (!num) return;
     const to = parseFloat(num.dataset.leakTo);
-    ST.create({ trigger: sec, start: 'top 80%', end: 'center 50%', scrub: 0.5,
+    ST.create({ trigger: sec, start: 'top 80%', end: 'center 50%', scrub: true,
       onUpdate: (self) => { num.textContent = (Math.round(to * self.progress / 10) * 10).toLocaleString('en-US'); },
       onLeave: () => { num.textContent = to.toLocaleString('en-US'); } });
   });
 
-  /* ================= Rejouice "at a glance": pinned horizontal rail ================= */
+  /* ================= kinetic "What we build": pinned index, orbit-style ================= */
+  if (desktop) document.querySelectorAll('.kin').forEach((sec) => {
+    const lis = [...sec.querySelectorAll('.kin-list li')];
+    const panels = [...sec.querySelectorAll('.kin-panel')];
+    const bar = sec.querySelector('.kin-bar');
+    if (!lis.length || lis.length !== panels.length) return;
+    sec.classList.add('is-live');
+    let cur = 0;
+    const show = (i) => {
+      if (i === cur) return; cur = i;
+      lis.forEach((l, k) => l.classList.toggle('on', k === i));
+      panels.forEach((p, k) => p.classList.toggle('on', k === i));
+    };
+    ST.create({ trigger: sec, start: 'top top', end: () => '+=' + Math.round(innerHeight * 1.6), pin: sec.querySelector('.kin-pin'),
+      invalidateOnRefresh: true,
+      onUpdate: (self) => {
+        const n = lis.length;
+        show(Math.min(n - 1, Math.floor(self.progress * n * 0.999)));
+        if (bar) bar.style.setProperty('--kp', (0.06 + self.progress * 0.94).toFixed(3));
+      } });
+  });
+
+  /* ================= Rejouice "at a glance": the rail drifts sideways as you pass (no pin) ================= */
   if (desktop) document.querySelectorAll('.glance').forEach((g) => {
     const track = g.querySelector('.glance-track');
     if (!track) return;
+    g.classList.add('is-drift');
     const dist = () => Math.max(0, track.scrollWidth - g.clientWidth);
-    gsap.to(track, { x: () => -dist(), ease: 'none',
-      scrollTrigger: { trigger: g.closest('.sx') || g, start: 'top top', end: () => '+=' + dist(), pin: true, scrub: 0.8, invalidateOnRefresh: true } });
+    gsap.fromTo(track, { x: () => dist() * 0.15 }, { x: () => -dist(), ease: 'none',
+      scrollTrigger: { trigger: g, start: 'top bottom', end: 'bottom top', scrub: true, invalidateOnRefresh: true } });
   });
 
-  /* ================= Noxediem / Oaksun: case files stack ================= */
-  if (desktop) document.querySelectorAll('.cfs').forEach((stack) => {
-    const panels = [...stack.querySelectorAll('.cf')];
-    panels.forEach((p, i) => {
-      const next = panels[i + 1];
-      if (!next) return;
-      const inner = p.querySelector('.cf-in');
-      gsap.to(inner, { scale: 0.9, opacity: 0.25, ease: 'none',
-        scrollTrigger: { trigger: next, start: 'top bottom', end: 'top top', scrub: 0.4 } });
+  /* ================= marquee bands move with the scroll ================= */
+  document.querySelectorAll('.marq').forEach((m) => {
+    m.querySelectorAll('.marq-row').forEach((row, i) => {
+      const dir = i % 2 ? 1 : -1;
+      gsap.fromTo(row, { xPercent: dir < 0 ? 0 : -28 }, { xPercent: dir < 0 ? -28 : 0, ease: 'none',
+        scrollTrigger: { trigger: m, start: 'top bottom', end: 'bottom top', scrub: true } });
     });
+  });
+
+  /* ================= Noxediem / Oaksun: case files stack =================
+     Sticky panels, each sliding over the last at full brightness. A file
+     taller than the screen sticks only once its bottom reaches the bottom of
+     the screen, so nothing is hidden under the next one. No scroll tween: a
+     fade keyed to sticky triggers mis-measured and left panels dim. */
+  document.querySelectorAll('.cfs').forEach((stack) => {
+    const panels = [...stack.children].filter((n) => n.classList.contains('cf'));
+    const wide = matchMedia('(min-width: 961px)');
+    const fit = () => {
+      stack.classList.toggle('is-stacked', wide.matches);
+      panels.forEach((p) => { p.style.top = wide.matches ? Math.min(0, innerHeight - p.offsetHeight) + 'px' : ''; });
+    };
+    fit();
+    addEventListener('resize', fit, { passive: true });
   });
 
   /* ================= case-file screenshots scroll with the reader ================= */
@@ -268,19 +321,33 @@
     const art = scr.closest('.cf, .proof, .case-ba') || scr;
     if (!img) return;
     scr.classList.add('scrubbed');
-    const set = (p) => {
-      const travel = Math.max(0, img.offsetHeight - scr.clientHeight);
-      img.style.transform = `translate3d(0, ${(-travel * p).toFixed(1)}px, 0)`;
+    let travel = 0;
+    const measure = () => { travel = Math.max(0, img.offsetHeight - scr.clientHeight); };
+    const set = (p) => { img.style.transform = `translate3d(0, ${(-travel * p).toFixed(1)}px, 0)`; };
+    if (!img.complete) img.addEventListener('load', () => { measure(); refresh(); }, { once: true });
+    // a stacked case file is sticky, so its live rect lies once it sticks: place
+    // it from the (non-sticky) stack container plus the heights of the files above
+    const cf = scr.closest('.cf');
+    const cfTop = () => {
+      const box = cf.parentElement;
+      let y = box.getBoundingClientRect().top + scrollY;
+      for (let n = box.firstElementChild; n && n !== cf; n = n.nextElementSibling) y += n.offsetHeight;
+      return y;
     };
-    ST.create({ trigger: art, start: 'top 70%', end: 'bottom 30%', scrub: 0.6,
-      onUpdate: (self) => set(self.progress), onRefresh: (self) => set(self.progress) });
+    const where = cf
+      ? { start: () => cfTop() - innerHeight * 0.5, end: () => cfTop() + cf.offsetHeight * 0.8 }
+      : { trigger: art, start: 'top 70%', end: 'bottom 30%' };
+    ST.create(Object.assign(where, { scrub: true,
+      onUpdate: (self) => set(self.progress), onRefresh: (self) => { measure(); set(self.progress); } }));
   });
 
   /* ================= footer wordmark rises ================= */
   const word = document.querySelector('.ft-word');
   if (word) gsap.fromTo(word, { yPercent: 35 }, { yPercent: 0, ease: 'none',
-    scrollTrigger: { trigger: word, start: 'top bottom', end: 'bottom bottom', scrub: 0.6 } });
+    scrollTrigger: { trigger: word, start: 'top bottom', end: 'bottom bottom', scrub: true } });
 
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => ST.refresh());
-  addEventListener('load', () => ST.refresh());
+  if (ST.sort) ST.sort();
+  // settle once fonts and images are in
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(refresh);
+  addEventListener('load', refresh);
 })();

@@ -55,32 +55,18 @@
      Deliberately sits BELOW .q-q in the type hierarchy so the question
      the visitor is answering stays the focal point of the screen.
      Scoped to .q-head, which exists nowhere else in the site. */
-  .q-head {
-    max-width: 800px;
-    margin-bottom: clamp(24px, 4.5vh, 48px);
-  }
+  .q-head { max-width: 640px; margin: 0 auto clamp(22px, 4vh, 40px); text-align: center; }
   .q-head h1 {
     font-family: var(--serif);
     font-weight: 400;
-    /* floor stays under .q-q's 30px floor so the question the visitor is
-       answering still outranks the page title on small screens */
-    font-size: clamp(26px, 3.6vw, 46px);
-    line-height: 1.06;
-    letter-spacing: -0.02em;
-    color: var(--ink);
-    margin: 14px 0 0;
+    font-size: clamp(24px, 2.8vw, 38px);
+    line-height: 1.08;
+    letter-spacing: -0.015em;
+    color: var(--ink-soft);
+    margin: 0;
   }
   .q-head h1 .it { font-style: italic; color: var(--accent-glow); }
-  .q-head p {
-    margin-top: 16px;
-    max-width: 60ch;
-    font-size: clamp(14px, 1.15vw, 16px);
-    line-height: 1.6;
-    color: var(--mute);
-  }
-  @media (max-width: 560px) {
-    .q-head { margin-bottom: 24px; }
-  }
+  .q-head p { margin-top: 10px; font-size: 15px; line-height: 1.5; color: var(--mute); }
 </style>
 
 <script type="application/ld+json">
@@ -134,7 +120,7 @@
           "name": "What if I don't like the first version?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "You tell us what's off, and we fix it. Two rounds of revisions are included in every build: you review the site live, send your notes, and we work through them. There's also a 30-day post-launch warranty, so if anything breaks in the first month we repair it at no charge."
+            "text": "You tell us what's off, and we fix it. You review the site live, send your notes, and we work through them. Every build also includes a month of edits after launch."
           }
         },
         {
@@ -182,7 +168,7 @@
           "name": "Will I own the website after launch?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Completely. You own the code, the domain, and every account we set up: hosting, analytics, the domain registrar, all created in your name. There's no licence to keep paying, no platform holding your pages, and nothing stops working if you walk away from us. At handover you get the files and every login in one place, so any developer can take over after us. If you ever want to move the site somewhere else, tell us and we'll help you export it."
+            "text": "Yes. The website, the domain and every account we set up (hosting, analytics, the domain registrar) are created in your name. There's no licence to keep paying, and nothing stops working if you walk away from us. At handover you get every login in one place. If you ever want to move the site somewhere else, tell us and we'll help."
           }
         },
         {
@@ -190,7 +176,7 @@
           "name": "What happens after the site goes live?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "We hand over the code, the domain, and the logins, and we stay reachable at hello@webrivio.com if something breaks or you want a change. If you'd like us to keep hosting and maintaining the site we can, but it's optional and there's no lock-in. You can move it anywhere, any time."
+            "text": "We hand over the site, the domain and the logins, and we stay reachable at hello@webrivio.com if something breaks or you want a change. If you'd like us to keep hosting and maintaining the site we can, but it's optional and there's no lock-in. You can move it anywhere, any time."
           }
         }
       ]
@@ -204,7 +190,6 @@
 </head>
 <body data-page="contact">
 
-<!-- atmosphere CSS-only variant: depth gradient (styles.css) + static grid -->
 <div class="atm-grid" aria-hidden="true"></div>
 
 <a class="skip-link" href="#main">Skip to content</a>
@@ -225,6 +210,7 @@
       <a href="/contact">Contact</a>
     </div>
     <a class="nav-cta" href="/contact">Start a project <span aria-hidden="true">&rarr;</span></a>
+    <a class="nav-menu-nojs" href="#site-menu">Menu</a>
     <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-drawer">
       <span></span><span></span><span></span>
     </button>
@@ -249,10 +235,8 @@
 
     <!-- the page's real H1 — visible in both the no-JS and enhanced states -->
     <header class="q-head">
-      <span class="eyebrow">Contact · Toronto &amp; the GTA</span>
       <h1>Toronto <em class="it">web design</em>, from $499.</h1>
-      <p>Tell us about your business and we'll reply within one business day to set up a free 15-20 minute fit call, where you get a price in writing. If we're not the right studio for the job, we'll say so and point you somewhere better. Builds go live 48 hours after we have your content and payment.</p>
-      <p class="tiny-mono" style="margin-top: 14px;">Prefer to talk? <a href="tel:+14374941295" style="color: var(--accent-glow); text-decoration: underline; text-underline-offset: 3px;">(437) 494-1295</a> · Two founders, Toronto · Backed by Summer Company (Ontario) · You own the code</p>
+      <p>Six quick questions. We reply within one business day.</p>
     </header>
 
     <!-- progress (enhanced only) -->
@@ -279,7 +263,7 @@
           <input class="q-input" id="q-email" name="email" type="email" required inputmode="email" autocomplete="email" placeholder="you@business.com" data-err="We need an email to reply to." />
         </div>
         <p class="q-error" role="alert"></p>
-        <p class="q-help">We reply within one business day. No newsletters, no follow-up sequence, just the reply.</p>
+        <p class="q-help">This is where we reply. Nothing else.</p>
         <div class="q-controls" data-enh>
           <button type="button" class="btn btn-primary q-next"><span class="label">OK</span><svg class="arrow" viewBox="0 0 18 10" fill="none" aria-hidden="true"><path d="M1 5h16m-5-4 5 4-5 4" stroke="currentColor" stroke-width="1.4"/></svg></button>
           <span class="q-enter">press <b>Enter</b> <kbd>↵</kbd></span>
@@ -357,7 +341,7 @@
         <span class="q-index">Last step <span class="q-sr">, step 6 of 6</span></span>
         <h2 class="q-q">Ready when <em class="it">you are.</em></h2>
         <div class="q-review" data-enh></div>
-        <p class="q-help">We read every inquiry ourselves. The reply sets up your fit call, and you leave that call with a price in writing.</p>
+        <p class="q-help">We reply within one business day to set up a free 15-20 minute fit call. You get the price in writing on that call.</p>
         <div class="q-controls">
           <button type="submit" class="btn btn-primary q-submit"><span class="label">Send inquiry</span><svg class="arrow" viewBox="0 0 18 10" fill="none" aria-hidden="true"><path d="M1 5h16m-5-4 5 4-5 4" stroke="currentColor" stroke-width="1.4"/></svg></button>
         </div>
@@ -369,47 +353,26 @@
     <div class="q-done" role="status" aria-live="polite">
       <div class="q-check"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path pathLength="1" d="M4 12l5 5L20 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
       <h2>Sent. <em class="it">Talk soon.</em></h2>
-      <p>We read every inquiry ourselves and reply within one business day. Want to be live sooner? Start gathering your logo, photos, services and hours now; that's your content, and together with payment it starts the 48-hour clock (<a href="/process#content-payment">here's the list</a>). And if you think of anything else, we're at <a href="mailto:hello@webrivio.com">hello@webrivio.com</a>.</p>
+      <p>We reply within one business day. To go live sooner, start gathering your logo, photos, services and hours (<a href="/process#content-payment">here's the list</a>).</p>
     </div>
 
     <!-- back + escape hatch (enhanced only) -->
     <div class="q-foot" data-enh>
       <button type="button" class="q-back" hidden><svg viewBox="0 0 18 10" fill="none" aria-hidden="true"><path d="M17 5H1m5-4L1 5l5 4" stroke="currentColor" stroke-width="1.4"/></svg> Back</button>
-      <a class="q-scrollcue" href="#more">Prefer email, or have questions <span aria-hidden="true">↓</span></a>
+      <a class="q-scrollcue" href="#more">Rather call or email? <span aria-hidden="true">↓</span></a>
     </div>
   </div>
 </section>
 
-<!-- ============ Direct contact + availability ============ -->
-<section id="more" class="container section-pad tight" aria-label="Other ways to reach us">
-  <div class="more-head">
-    <h2 class="reveal">Prefer the <em class="it">direct route?</em></h2>
-    <span class="eyebrow">From $499 · Toronto &amp; the GTA</span>
+<!-- ============ Direct contact ============ -->
+<section id="more" class="container section-pad tight direct" aria-labelledby="direct-title">
+  <h2 id="direct-title">Rather <em class="it">talk?</em></h2>
+  <p class="direct-sub">Call or email any time. Questions are welcome, even before you know what you need.</p>
+  <div class="direct-links">
+    <a href="tel:+14374941295"><span class="k">Call</span><span class="v">(437) 494-1295</span></a>
+    <a href="mailto:hello@webrivio.com"><span class="k">Email</span><span class="v">hello@webrivio.com</span></a>
   </div>
-
-  <div class="contact-wrap">
-    <div class="side-card reveal">
-      <span class="eyebrow">Email &amp; phone</span>
-      <h3>Email or call, whenever suits you.</h3>
-      <div class="contact-info">
-        <a href="mailto:hello@webrivio.com">
-          <span class="k">Email</span>
-          <span class="v">hello@webrivio.com</span>
-        </a>
-        <a href="tel:+14374941295">
-          <span class="k">Phone</span>
-          <span class="v">(437) 494-1295</span>
-        </a>
-      </div>
-      <p class="tiny-mono" style="margin-top: 24px;">Toronto &amp; the GTA · No office to visit; we work by email, phone and video</p>
-    </div>
-
-    <div class="avail-card reveal">
-      <span class="pulse">Currently taking on new projects</span>
-      <p class="big">Let's make<br/><em style="color: var(--accent-glow);">yours next.</em></p>
-      <p class="small">Tell us what you're building. The fit call comes next, and the price comes with it.</p>
-    </div>
-  </div>
+  <p class="direct-note">Toronto &amp; the GTA · by phone, email and video</p>
 </section>
 
 <!-- ============ FAQ ============ -->
@@ -435,7 +398,7 @@
       </details>
       <details>
         <summary><h3>What if I don't like the first version?</h3></summary>
-        <p>You tell us what's off, and we fix it. Two rounds of revisions are included in every build: you review the site live, send your notes, and we work through them. There's also a 30-day post-launch warranty, so if anything breaks in the first month we repair it at no charge.</p>
+        <p>You tell us what's off, and we fix it. You review the site live, send your notes, and we work through them. Every build also includes a month of edits after launch.</p>
       </details>
       <details>
         <summary><h3>Why is it only $499?</h3></summary>
@@ -459,11 +422,11 @@
       </details>
       <details>
         <summary><h3>Will I own the website after launch?</h3></summary>
-        <p>Completely. You own the code, the domain, and every account we set up: hosting, analytics, the domain registrar, all created in your name. There's no licence to keep paying, no platform holding your pages, and nothing stops working if you walk away from us. At handover you get the files and every login in one place, so any developer can take over after us. If you ever want to move the site somewhere else, tell us and we'll help you export it.</p>
+        <p>Yes. The website, the domain and every account we set up (hosting, analytics, the domain registrar) are created in your name. There's no licence to keep paying, and nothing stops working if you walk away from us. At handover you get every login in one place. If you ever want to move the site somewhere else, tell us and we'll help.</p>
       </details>
       <details>
         <summary><h3>What happens after the site goes live?</h3></summary>
-        <p>We hand over the code, the domain, and the logins, and we stay reachable at hello@webrivio.com if something breaks or you want a change. If you'd like us to keep hosting and maintaining the site we can, but it's optional and there's no lock-in. You can move it anywhere, any time.</p>
+        <p>We hand over the site, the domain and the logins, and we stay reachable at hello@webrivio.com if something breaks or you want a change. If you'd like us to keep hosting and maintaining the site we can, but it's optional and there's no lock-in. You can move it anywhere, any time.</p>
       </details>
     </div>
   </div>
@@ -472,7 +435,7 @@
 </main>
 
 <!-- ============ FOOTER (Rejouice) ============ -->
-<footer class="ft" role="contentinfo">
+<footer class="ft" id="site-menu" role="contentinfo">
   <div class="sx-in">
     <div class="ft-top">
       <div>

@@ -223,8 +223,6 @@
 </head>
 <body data-page="home">
 
-<!-- atmosphere: wisp canvas (JS) + drafting grid overlay; depth gradient paints via CSS -->
-<canvas id="atm-canvas" aria-hidden="true"></canvas>
 <div class="atm-grid" aria-hidden="true"></div>
 
 <a class="skip-link" href="#main">Skip to content</a>
@@ -256,6 +254,7 @@
       <a href="/contact">Contact</a>
     </div>
     <a class="nav-cta" href="/contact">Start a project <span aria-hidden="true">&rarr;</span></a>
+    <a class="nav-menu-nojs" href="#site-menu">Menu</a>
     <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-drawer">
       <span></span><span></span><span></span>
     </button>
@@ -306,7 +305,7 @@
     <div class="trust-row" role="list" aria-label="What you get">
       <span class="trust-item" role="listitem">
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6 9 17l-5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        You own the code
+        Reply in one business day
       </span>
       <span class="trust-sep" aria-hidden="true"></span>
       <span class="trust-item" role="listitem">
@@ -357,7 +356,7 @@
         <li data-build="waxing"><a href="/case-studies#waxing" data-case="waxing"><span class="n">03</span><span class="t">Waxing studio</span></a></li>
         <li data-build="hearing"><a href="/case-studies#hearing" data-case="hearing"><span class="n">04</span><span class="t">Hearing clinic</span></a></li>
         <li data-build="barber"><a href="/case-studies#barber" data-case="barber"><span class="n">05</span><span class="t">Barbershop</span></a></li>
-        <li data-build="burger"><a href="/case-studies#burger" data-case="burger"><span class="n">06</span><span class="t">Burger shop</span></a></li>
+        <li data-build="drywall"><a href="/case-studies#drywall" data-case="drywall"><span class="n">06</span><span class="t">Drywall</span></a></li>
         <li data-build="yoga"><a href="/case-studies#yoga" data-case="yoga"><span class="n">07</span><span class="t">Hot yoga</span></a></li>
         <li data-build="therapy"><a href="/case-studies#therapy" data-case="therapy"><span class="n">08</span><span class="t">Men's therapy</span></a></li>
         <li data-build="pho"><a href="/case-studies#pho" data-case="pho"><span class="n">09</span><span class="t">Vietnamese kitchen</span></a></li>
@@ -371,7 +370,7 @@
         <li>Edmonton, AB</li>
         <li>Greater Toronto</li>
         <li>Bonnyville, AB</li>
-        <li>Hamilton, ON</li>
+        <li>Scarborough</li>
         <li>Oakville, ON</li>
         <li>Toronto</li>
         <li>Red Deer County, AB</li>
@@ -386,7 +385,7 @@
       <a href="/case-studies#waxing" data-case="waxing"><span class="shot"><picture><source srcset="/assets/work/waxing-desk.webp" type="image/webp" /><img src="/assets/work/waxing-desk.jpg" alt="Flat violet poster hero with huge black serif type and a yellow drip shape" width="1440" height="900" loading="lazy" decoding="async" /></picture></span><span class="cap"><b>Waxing studio</b><span>Edmonton, AB</span></span></a>
       <a href="/case-studies#hearing" data-case="hearing"><span class="shot"><picture><source srcset="/assets/work/hearing-desk.webp" type="image/webp" /><img src="/assets/work/hearing-desk.jpg" alt="Warm photo hero with a light serif headline and a thin audiogram line" width="1440" height="900" loading="lazy" decoding="async" /></picture></span><span class="cap"><b>Hearing clinic</b><span>Greater Toronto</span></span></a>
       <a href="/case-studies#barber" data-case="barber"><span class="shot"><picture><source srcset="/assets/work/barber-desk.webp" type="image/webp" /><img src="/assets/work/barber-desk.jpg" alt="Dark, warm hot-towel shave scene with cream serif type and an arched photo" width="1440" height="900" loading="lazy" decoding="async" /></picture></span><span class="cap"><b>Barbershop</b><span>Bonnyville, AB</span></span></a>
-      <a href="/case-studies#burger" data-case="burger"><span class="shot"><picture><source srcset="/assets/work/burger-desk.webp" type="image/webp" /><img src="/assets/work/burger-desk.jpg" alt="Dark page with a smash burger photo and chalk-white slab type" width="1440" height="900" loading="lazy" decoding="async" /></picture></span><span class="cap"><b>Burger shop</b><span>Hamilton, ON</span></span></a>
+      <a href="/case-studies#drywall" data-case="drywall"><span class="shot"><picture><source srcset="/assets/work/drywall-desk.webp" type="image/webp" /><img src="/assets/work/drywall-desk.jpg" alt="A drywall contractor's website with flush-left black type and a yellow measuring rail" width="1440" height="900" loading="lazy" decoding="async" /></picture></span><span class="cap"><b>Drywall</b><span>Scarborough</span></span></a>
       <a href="/case-studies#yoga" data-case="yoga"><span class="shot"><picture><source srcset="/assets/work/yoga-desk.webp" type="image/webp" /><img src="/assets/work/yoga-desk.jpg" alt="Dim candlelit yoga room under a tall serif headline" width="1440" height="900" loading="lazy" decoding="async" /></picture></span><span class="cap"><b>Hot yoga</b><span>Oakville, ON</span></span></a>
       <a href="/case-studies#therapy" data-case="therapy"><span class="shot"><picture><source srcset="/assets/work/therapy-desk.webp" type="image/webp" /><img src="/assets/work/therapy-desk.jpg" alt="Olive green hero with a serif headline and a mountain badge" width="1440" height="900" loading="lazy" decoding="async" /></picture></span><span class="cap"><b>Men's therapy</b><span>Toronto</span></span></a>
       <a href="/case-studies#pho" data-case="pho"><span class="shot"><picture><source srcset="/assets/work/pho-desk.webp" type="image/webp" /><img src="/assets/work/pho-desk.jpg" alt="Red halftone market scene behind cream and red poster type" width="1440" height="900" loading="lazy" decoding="async" /></picture></span><span class="cap"><b>Vietnamese kitchen</b><span>Red Deer County, AB</span></span></a>
@@ -408,9 +407,14 @@
   </div>
 </section>
 
+<!-- ============ THE FLOW: everything after the orbit, threaded by one Lusion ribbon ============ -->
+<div class="flow">
+  <svg class="ribbon" viewBox="0 0 1440 6400" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M 1500 60 C 1180 160, 1300 520, 1000 640 S 260 520, 140 900 S 520 1500, 1080 1560 S 1460 1980, 1180 2300 S 260 2400, 220 2860 S 820 3420, 1320 3480 S 1440 4000, 980 4240 S 120 4400, 160 4900 S 900 5400, 1300 5560 S 1200 6100, 700 6300" vector-effect="non-scaling-stroke"/></svg>
+<div class="marq" aria-hidden="true">
+  <div class="marq-row"><span>Websites that <span class="it">earn</span> their keep</span><span class="dot">·</span><span>Websites that <span class="it">earn</span> their keep</span><span class="dot">·</span><span>Websites that <span class="it">earn</span> their keep</span><span class="dot">·</span></div>
+  <div class="marq-row"><span class="o">Toronto &amp; the GTA</span><span class="dot">·</span><span class="o">From $499</span><span class="dot">·</span><span class="o">Designed from scratch</span><span class="dot">·</span><span class="o">Toronto &amp; the GTA</span><span class="dot">·</span><span class="o">From $499</span><span class="dot">·</span></div>
+</div>
 <!-- ============ WHAT WE DO + HIGHLIGHTS (Rejouice statement, Lusion ribbon) ============ -->
-<div class="ribbon-host">
-  <svg class="ribbon" viewBox="0 0 1440 2000" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M -60 300 C 260 140, 560 420, 420 720 S 140 1180, 560 1300 S 1320 1120, 1400 1560 S 980 1900, 1500 1990" vector-effect="non-scaling-stroke"/></svg>
   <section class="sx" id="intro" data-atm="0.3" aria-labelledby="intro-title">
     <div class="sx-in">
       <span class="lbl">What we do</span>
@@ -425,20 +429,61 @@
     </div>
   </section>
 
-  <section class="sx sx--tight" id="highlights" data-atm="0.35" aria-labelledby="hl-title" style="padding-top: 0;">
-    <div class="sx-in">
-      <div class="head-row"><h2 id="hl-title">Highlights</h2><a href="/case-studies">See all the work <span class="ar" aria-hidden="true">&#8599;</span></a></div>
-      <a class="hl" href="/case-studies#barber" data-case="barber">
-        <div class="hl-frame"><picture><source srcset="/assets/work/barber-desk.webp" type="image/webp" /><img src="/assets/work/barber-desk.jpg" alt="A barbershop's website with a dark, warm hot-towel shave scene and cream serif type" width="1440" height="900" loading="lazy" decoding="async" /></picture></div>
-        <div class="hl-cap"><b>Hot towel, <span class="it">slow scroll</span>.</b><span>Barbershop<br/>Bonnyville, AB</span></div>
-      </a>
-      <div class="split2">
-        <a class="panel" href="/case-studies#yoga" data-case="yoga"><picture><source srcset="/assets/work/yoga-scroll.webp" type="image/webp" /><img src="/assets/work/yoga-scroll.jpg" alt="A hot yoga studio's website with a dim candlelit room under a tall serif headline" width="1024" height="2914" loading="lazy" decoding="async" /></picture><span class="panel-cap"><b>Hot yoga</b><span>Oakville, ON</span></span></a>
-        <a class="panel" href="/case-studies#hearing" data-case="hearing"><picture><source srcset="/assets/work/hearing-scroll.webp" type="image/webp" /><img src="/assets/work/hearing-scroll.jpg" alt="A hearing clinic's website with a warm photo hero and a light serif headline" width="1024" height="2914" loading="lazy" decoding="async" /></picture><span class="panel-cap"><b>Hearing clinic</b><span>Greater Toronto</span></span></a>
+
+<!-- ============ WHAT WE BUILD (kinetic type, pinned on desktop; same language as the orbit) ============ -->
+<section class="sx kin" id="build" data-atm="0.3" aria-labelledby="services-title">
+  <div class="kin-pin">
+    <div class="sx-in kin-grid">
+      <div class="kin-left">
+        <span class="lbl">What we build</span>
+        <h2 class="kin-h" id="services-title">Everything the site needs. <span class="dim">Nothing it doesn't.</span></h2>
+        <ol class="kin-list" aria-hidden="true"><li class="on"><span class="n">01</span><span class="t">Designed from <span class="it">scratch</span></span></li><li><span class="n">02</span><span class="t">Every section has <span class="it">a job</span></span></li><li><span class="n">03</span><span class="t">Built for the <span class="it">thumb</span></span></li><li><span class="n">04</span><span class="t">Local SEO, <span class="it">built in</span></span></li><li><span class="n">05</span><span class="t">Hosting and <span class="it">a person</span></span></li></ol>
+      </div>
+      <div class="kin-right">
+          <article class="kin-panel on">
+            <div class="kin-art"><svg viewBox="0 0 220 180" aria-hidden="true" focusable="false"><polygon points="110.0,68.6 203.5,122.6 110.0,176.6 16.5,122.6"/><polygon points="16.5,128.0 110.0,182.0 110.0,176.6 16.5,122.6"/><polygon points="203.5,128.0 110.0,182.0 110.0,176.6 203.5,122.6"/><polygon points="110.0,56.9 203.5,110.9 110.0,164.9 16.5,110.9"/><polygon points="16.5,116.3 110.0,170.3 110.0,164.9 16.5,110.9"/><polygon points="203.5,116.3 110.0,170.3 110.0,164.9 203.5,110.9"/><polygon points="110.0,45.2 203.5,99.2 110.0,153.2 16.5,99.2"/><polygon points="16.5,104.6 110.0,158.6 110.0,153.2 16.5,99.2"/><polygon points="203.5,104.6 110.0,158.6 110.0,153.2 203.5,99.2"/><polygon points="110.0,33.5 203.5,87.5 110.0,141.5 16.5,87.5"/><polygon points="16.5,92.9 110.0,146.9 110.0,141.5 16.5,87.5"/><polygon points="203.5,92.9 110.0,146.9 110.0,141.5 203.5,87.5"/><polygon points="110.0,21.8 203.5,75.8 110.0,129.8 16.5,75.8"/><polygon points="16.5,81.2 110.0,135.2 110.0,129.8 16.5,75.8"/><polygon points="203.5,81.2 110.0,135.2 110.0,129.8 203.5,75.8"/><polygon points="110.0,10.1 203.5,64.1 110.0,118.1 16.5,64.1" class="acc"/><polygon points="16.5,69.5 110.0,123.5 110.0,118.1 16.5,64.1"/><polygon points="203.5,69.5 110.0,123.5 110.0,118.1 203.5,64.1"/></svg></div>
+            <span class="lbl">01 / 05</span>
+            <h3>Designed from <span class="it">scratch</span></h3>
+            <p>No template underneath. The site is built around your business, the people you sell to, and the one thing you want them to do.</p>
+            <div class="kin-tags"><span>Custom design</span><span>Copy help</span><span>Easy to edit</span></div>
+          </article>
+          <article class="kin-panel">
+            <div class="kin-art"><svg viewBox="0 0 220 180" aria-hidden="true" focusable="false"><polygon points="65.8,49.8 110.0,75.3 65.8,100.8 21.7,75.3"/><polygon points="21.7,119.5 65.8,145.0 65.8,100.8 21.7,75.3"/><polygon points="110.0,119.5 65.8,145.0 65.8,100.8 110.0,75.3"/><polygon points="161.5,54.1 205.7,79.6 161.5,105.1 117.4,79.6"/><polygon points="117.4,123.8 161.5,149.2 161.5,105.1 117.4,79.6"/><polygon points="205.7,123.8 161.5,149.2 161.5,105.1 205.7,79.6"/><polygon points="117.4,79.6 161.5,105.1 117.4,130.6 73.2,105.1"/><polygon points="73.2,149.2 117.4,174.8 117.4,130.6 73.2,105.1"/><polygon points="161.5,149.2 117.4,174.8 117.4,130.6 161.5,105.1"/><polygon points="113.7,7.7 157.8,33.2 113.7,58.7 69.5,33.2" class="acc"/><polygon points="69.5,77.4 113.7,102.9 113.7,58.7 69.5,33.2"/><polygon points="157.8,77.4 113.7,102.9 113.7,58.7 157.8,33.2"/></svg></div>
+            <span class="lbl">02 / 05</span>
+            <h3>Every section has <span class="it">a job</span></h3>
+            <p>Proof before the ask, the next step obvious all the way down, and calling you the easiest thing on the page.</p>
+            <div class="kin-tags"><span>Lead capture</span><span>Quote and booking flows</span><span>Analytics</span></div>
+          </article>
+          <article class="kin-panel">
+            <div class="kin-art"><svg viewBox="0 0 220 180" aria-hidden="true" focusable="false"><polygon points="139.4,68.5 198.3,102.5 80.6,170.5 21.7,136.5"/><polygon points="21.7,145.0 80.6,179.0 80.6,170.5 21.7,136.5"/><polygon points="198.3,111.0 80.6,179.0 80.6,170.5 198.3,102.5"/><line x1="136.5" y1="83.8" x2="171.8" y2="104.2"/><line x1="117.4" y1="94.8" x2="152.7" y2="115.2"/><line x1="98.2" y1="105.9" x2="133.6" y2="126.3"/><line x1="79.1" y1="117.0" x2="114.4" y2="137.3"/><line x1="59.9" y1="128.0" x2="95.3" y2="148.4" class="acc"/></svg></div>
+            <span class="lbl">03 / 05</span>
+            <h3>Built for the <span class="it">thumb</span></h3>
+            <p>Most visitors are on a phone. We design that screen first, with call and book always in reach, then scale up.</p>
+            <div class="kin-tags"><span>Tap to call</span><span>Fast on mobile data</span></div>
+          </article>
+          <article class="kin-panel">
+            <div class="kin-art"><svg viewBox="0 0 220 180" aria-hidden="true" focusable="false"><polygon points="110.0,56.6 227.8,124.6 110.0,192.6 -7.8,124.6"/><polygon points="-7.8,128.0 110.0,196.0 110.0,192.6 -7.8,124.6"/><polygon points="227.8,128.0 110.0,196.0 110.0,192.6 227.8,124.6"/><ellipse cx="110" cy="128" rx="70" ry="40"/><ellipse cx="110" cy="128" rx="40" ry="23"/><path class="acc" d="M110 126 C 96 104, 88 92, 88 80 a22 22 0 0 1 44 0 c0 12 -8 24 -22 46Z"/><circle class="acc" cx="110" cy="80" r="7"/></svg></div>
+            <span class="lbl">04 / 05</span>
+            <h3>Local SEO, <span class="it">built in</span></h3>
+            <p>Clean code, proper business markup and fast pages, so Google knows what you do and where you do it, across Toronto and the GTA.</p>
+            <div class="kin-tags"><span>Schema</span><span>Service areas</span><span>Core Web Vitals</span></div>
+          </article>
+          <article class="kin-panel">
+            <div class="kin-art"><svg viewBox="0 0 220 180" aria-hidden="true" focusable="false"><polygon points="110.0,63.4 213.1,122.9 110.0,182.4 6.9,122.9"/><polygon points="6.9,128.0 110.0,187.5 110.0,182.4 6.9,122.9"/><polygon points="213.1,128.0 110.0,187.5 110.0,182.4 213.1,122.9"/><path class="acc" d="M110 30 L150 46 V80 C150 108 132 124 110 136 C88 124 70 108 70 80 V46 Z"/><path d="M92 84 L106 98 L130 70"/></svg></div>
+            <span class="lbl">05 / 05</span>
+            <h3>Hosting and <span class="it">a person</span></h3>
+            <p>Optional, and quoted on your project. Managed hosting, security and updates, and when something breaks, the team that built your site picks up.</p>
+            <div class="kin-tags"><span>Optional</span><span>4-hour support target</span></div>
+          </article>
       </div>
     </div>
-  </section>
-</div>
+    <div class="sx-in kin-foot">
+      <div class="kin-bar" aria-hidden="true"><span></span></div>
+      <p>From $499, agreed in writing before we start. Live 48 hours after we have your content and payment.</p>
+      <a class="u-link" href="/services" style="margin-top:0">All services and pricing <span class="ar" aria-hidden="true">&#8599;</span></a>
+    </div>
+  </div>
+</section>
 
 <!-- ============ THE UNSEEN COST (light switch · Apple stat · Linear FIGs) ============ -->
 <section class="sx sx--light" id="cost" data-atm="0.2" data-leak aria-labelledby="problem-title">
@@ -457,27 +502,7 @@
       <div class="fig"><span class="fig-n">FIG 0.2</span><div class="fig-art"><svg viewBox="0 0 220 180" aria-hidden="true" focusable="false"><polygon points="110.0,3.9 213.1,63.4 110.0,122.9 6.9,63.4"/><polygon points="6.9,68.5 110.0,128.0 110.0,122.9 6.9,63.4"/><polygon points="213.1,68.5 110.0,128.0 110.0,122.9 213.1,63.4"/><polygon points="110.0,71.9 154.2,97.4 110.0,122.9 65.8,97.4"/><polygon points="65.8,102.5 110.0,128.0 110.0,122.9 65.8,97.4"/><polygon points="154.2,102.5 110.0,128.0 110.0,122.9 154.2,97.4"/><polygon points="110.0,94.0 124.7,102.5 110.0,111.0 95.3,102.5" class="acc"/><polygon points="95.3,128.0 110.0,136.5 110.0,111.0 95.3,102.5"/><polygon points="124.7,128.0 110.0,136.5 110.0,111.0 124.7,102.5"/><line x1="110.0" y1="9.0" x2="110.0" y2="71.9"/><line x1="213.1" y1="68.5" x2="154.2" y2="97.4"/><line x1="6.9" y1="68.5" x2="65.8" y2="97.4"/><line x1="110.0" y1="128.0" x2="110.0" y2="122.9"/></svg></div><h3>Ad money walks straight through</h3><p>Every Google click costs you. If it doesn't turn into a call, you paid to send someone to a competitor.</p></div>
       <div class="fig"><span class="fig-n">FIG 0.3</span><div class="fig-art"><svg viewBox="0 0 220 180" aria-hidden="true" focusable="false"><polygon points="65.8,68.5 82.0,77.8 52.6,94.8 36.4,85.5"/><polygon points="36.4,102.5 52.6,111.8 52.6,94.8 36.4,85.5"/><polygon points="82.0,94.8 52.6,111.8 52.6,94.8 82.0,77.8"/><polygon points="90.9,64.2 107.1,73.6 77.6,90.6 61.4,81.2"/><polygon points="61.4,117.0 77.6,126.3 77.6,90.6 61.4,81.2"/><polygon points="107.1,109.3 77.6,126.3 77.6,90.6 107.1,73.6"/><polygon points="115.9,60.0 132.1,69.3 102.6,86.3 86.4,77.0"/><polygon points="86.4,131.4 102.6,140.8 102.6,86.3 86.4,77.0"/><polygon points="132.1,123.8 102.6,140.8 102.6,86.3 132.1,69.3"/><polygon points="140.9,55.8 157.1,65.1 127.7,82.1 111.5,72.8"/><polygon points="111.5,145.8 127.7,155.2 127.7,82.1 111.5,72.8"/><polygon points="157.1,138.2 127.7,155.2 127.7,82.1 157.1,65.1"/><polygon points="165.9,51.5 182.1,60.9 152.7,77.9 136.5,68.5" class="acc"/><polygon points="136.5,160.3 152.7,169.7 152.7,77.9 136.5,68.5"/><polygon points="182.1,152.7 152.7,169.7 152.7,77.9 182.1,60.9"/></svg></div><h3>Your reputation outgrows your site</h3><p>You earned the reviews and referrals. The website is where a new customer checks all of it, so it has to hold up.</p></div>
     </div>
-    <p class="stat-note">*Illustrative estimate. Your number depends on your traffic and close rate. Want real numbers? <a href="/website-cost-toronto" style="color: var(--blue); text-decoration: underline; text-underline-offset: 3px;">What a website really costs in Toronto</a>.</p>
-  </div>
-</section>
-
-<!-- ============ WHAT WE BUILD (Apple tile rail) ============ -->
-<section class="sx sx--light sx--tight" id="build" data-atm="0.25" aria-labelledby="services-title" style="padding-top: 0;">
-  <div class="sx-in">
-    <div class="lrow" style="border-top: 1px solid var(--border); padding-bottom: clamp(28px, 4vw, 48px);">
-      <div class="lrow-t"><span class="lbl">What we build</span><h2 class="big-h2" id="services-title" data-lines>Everything the site needs. <span class="it">Nothing</span> it doesn't.</h2></div>
-      <div class="lrow-c"><p>From $499, and the number is agreed in writing before we start. Your site goes live 48 hours after we have your content and payment.</p><a class="u-link" href="/services" style="margin-top:0">All services and pricing <span class="ar" aria-hidden="true">&#8599;</span></a></div>
-    </div>
-    <div class="tiles-wrap">
-      <ul class="tiles" aria-label="What every build includes">
-        <li class="tile"><div class="tile-top"><small>01 · The site</small><h3>Designed from scratch</h3><p>No template underneath. Built around your business and the one thing you want visitors to do.</p></div><div class="tile-vis"><picture><source srcset="/assets/work/waxing-desk.webp" type="image/webp" /><img src="/assets/work/waxing-desk.jpg" alt="A waxing studio's website in bold violet and yellow" width="1440" height="900" loading="lazy" decoding="async" /></picture></div></li>
-        <li class="tile"><div class="tile-top"><small>02 · The order</small><h3>Every section has a job</h3><p>Proof before the ask, the next step always obvious, and calling you the easiest thing on the page.</p></div><div class="tile-vis"><picture><source srcset="/assets/work/burger-desk.webp" type="image/webp" /><img src="/assets/work/burger-desk.jpg" alt="A burger shop's website with a large call-to-order button" width="1440" height="900" loading="lazy" decoding="async" /></picture></div></li>
-        <li class="tile"><div class="tile-top"><small>03 · The phone</small><h3>Built for the thumb</h3><p>Most visitors are on a phone, so we design that screen first, with call and book always in reach.</p></div><div class="tile-vis"><div class="ph-row"><img src="/assets/work/therapy-phone.webp" alt="A therapy practice's website on a phone" width="390" height="844" loading="lazy" decoding="async" /><img src="/assets/work/hypnotist-phone.webp" alt="A hypnotist's comic-book website on a phone" width="390" height="844" loading="lazy" decoding="async" /><img src="/assets/work/barber-phone.webp" alt="A barbershop's website on a phone" width="390" height="844" loading="lazy" decoding="async" /></div></div></li>
-        <li class="tile"><div class="tile-top"><small>04 · Google</small><h3>Local SEO, built in</h3><p>Clean code, proper business markup and fast pages, so Google knows what you do and where.</p></div><div class="tile-vis"><svg viewBox="0 0 220 180" aria-hidden="true" focusable="false"><polygon points="110.0,56.6 227.8,124.6 110.0,192.6 -7.8,124.6"/><polygon points="-7.8,128.0 110.0,196.0 110.0,192.6 -7.8,124.6"/><polygon points="227.8,128.0 110.0,196.0 110.0,192.6 227.8,124.6"/><ellipse cx="110" cy="128" rx="70" ry="40"/><ellipse cx="110" cy="128" rx="40" ry="23"/><path class="acc" d="M110 126 C 96 104, 88 92, 88 80 a22 22 0 0 1 44 0 c0 12 -8 24 -22 46Z"/><circle class="acc" cx="110" cy="80" r="7"/></svg><div class="tile-chips"><span>North York</span><span>Scarborough</span><span>Etobicoke</span><span>Mississauga</span><span>Vaughan</span></div></div></li>
-        <li class="tile"><div class="tile-top"><small>05 · After launch</small><h3>Hosting and a person</h3><p>Optional and month to month. When something breaks, the person who built your site picks up.</p></div><div class="tile-vis"><svg viewBox="0 0 220 180" aria-hidden="true" focusable="false"><polygon points="110.0,63.4 213.1,122.9 110.0,182.4 6.9,122.9"/><polygon points="6.9,128.0 110.0,187.5 110.0,182.4 6.9,122.9"/><polygon points="213.1,128.0 110.0,187.5 110.0,182.4 213.1,122.9"/><path class="acc" d="M110 30 L150 46 V80 C150 108 132 124 110 136 C88 124 70 108 70 80 V46 Z"/><path d="M92 84 L106 98 L130 70"/></svg></div></li>
-      </ul>
-      <div class="tiles-nav"><button type="button" data-tiles-prev aria-label="Previous"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M10 3 5 8l5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" data-tiles-next aria-label="Next"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m6 3 5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
-    </div>
+    <p class="stat-note">*Illustrative estimate. Your number depends on your traffic and close rate. Want real numbers? <a href="/website-cost-toronto" style="color: var(--accent-glow); text-decoration: underline; text-underline-offset: 3px;">What a website really costs in Toronto</a>.</p>
   </div>
 </section>
 
@@ -492,13 +517,13 @@
       <li class="gcard"><span class="gcard-when">Day one</span><span class="gcard-n" data-n="01" aria-hidden="true"></span><div><h3>Tell us about <span class="it">it</span></h3><p>Fill in the short form. We reply within one business day.</p></div></li>
       <li class="gcard"><span class="gcard-when">15 to 20 minutes</span><span class="gcard-n" data-n="02" aria-hidden="true"></span><div><h3>A quick <span class="it">fit call</span></h3><p>Free. We talk through what you need, and you get the price in writing at the call.</p></div></li>
       <li class="gcard"><span class="gcard-when">Your part</span><span class="gcard-n" data-n="03" aria-hidden="true"></span><div><h3>Send your <span class="it">content</span></h3><p>Your logo, photos and details, plus payment. That's the moment the 48-hour clock starts.</p></div></li>
-      <li class="gcard"><span class="gcard-when">48 hours later</span><span class="gcard-n" data-n="04" aria-hidden="true"></span><div><h3>You're <span class="it">live</span></h3><p>We design, build and launch. The code is yours to keep.</p></div></li>
+      <li class="gcard"><span class="gcard-when">48 hours later</span><span class="gcard-n" data-n="04" aria-hidden="true"></span><div><h3>You're <span class="it">live</span></h3><p>We design, build and launch. Questions after? Just ask.</p></div></li>
     </ol>
   </div>
   <div class="sx-in">
     <div class="rule-row">
       <span>No discovery phase. No sales sequence.</span>
-      <div><p>You talk to the person who builds the site, and you know the price before anything starts.</p><a class="u-link" href="/process">See the full process <span class="ar" aria-hidden="true">&#8599;</span></a></div>
+      <div><p>You talk to the team that builds the site, and you know the price before anything starts.</p><a class="u-link" href="/process">See the full process <span class="ar" aria-hidden="true">&#8599;</span></a></div>
     </div>
   </div>
 </section>
@@ -509,17 +534,13 @@
     <span class="lbl">Who you get</span>
     <h2 class="visually-hidden" id="people-title">Who builds your website</h2>
     <figure class="quote-fig">
-      <blockquote class="statement statement--wide" data-lines>&ldquo;We take a handful of projects at a time on purpose. When something breaks, <span class="it">a person answers</span>, and it's the same person who built your site.&rdquo;</blockquote>
-      <figcaption class="rule-row"><span>Rudra Garg, Founder &amp; Designer</span><div><p>Two people, both named on this page, and that is the whole studio. Nothing gets outsourced.</p><a class="u-link" href="/about">Meet the studio <span class="ar" aria-hidden="true">&#8599;</span></a></div></figcaption>
+      <blockquote class="statement statement--wide" data-lines>&ldquo;We take a handful of projects at a time on purpose. When something breaks, <span class="it">a person answers</span>, and it's the same team that built your site.&rdquo;</blockquote>
+      <figcaption class="rule-row"><span>Rudra Garg, Founder &amp; Designer</span><div><p>A small Toronto team. Nothing gets outsourced.</p><a class="u-link" href="/about">Meet the team <span class="ar" aria-hidden="true">&#8599;</span></a></div></figcaption>
     </figure>
-    <div class="founders" style="margin-top: clamp(48px, 6vw, 80px);">
-      <div class="founder-card"><picture><source srcset="/assets/team/rudra-garg.webp" type="image/webp" /><img src="/assets/team/rudra-garg.jpg" alt="Rudra Garg, founder and designer of Webrivio" width="800" height="800" loading="lazy" decoding="async" /></picture><div class="founder-cap"><div><b>Rudra Garg</b><span>Founder &amp; Designer</span></div><a href="https://www.linkedin.com/in/rudgarg/" rel="noopener">LinkedIn</a></div></div>
-      <div class="founder-card"><picture><source srcset="/assets/team/ayzah-ashraf.webp" type="image/webp" /><img src="/assets/team/ayzah-ashraf.jpg" alt="Ayzah Ashraf, co-founder of Webrivio" width="800" height="800" loading="lazy" decoding="async" /></picture><div class="founder-cap"><div><b>Ayzah Ashraf</b><span>Client Relations &amp; Outreach</span></div><a href="https://www.linkedin.com/in/ayzah-ashraf-91668937a/" rel="noopener">LinkedIn</a></div></div>
-    </div>
     <div class="stats" style="--n:3; margin-top: clamp(64px, 8vw, 112px);">
       <div class="stat"><b><span data-count="97">97</span><sup>/100</sup></b><span>Lighthouse target we build every site to</span></div>
       <div class="stat"><b><span data-count="99.9">99.9</span><sup>%</sup></b><span>Uptime target on our managed hosting</span></div>
-      <div class="stat"><b><span data-count="100">100</span><sup>%</sup></b><span>Of the code is yours, from day one</span></div>
+      <div class="stat"><b>1<sup>&nbsp;day</sup></b><span>Our reply time on every inquiry, one business day</span></div>
     </div>
   </div>
 </section>
@@ -533,13 +554,16 @@
     </div>
     <div class="vs" data-stagger>
       <div class="vs-col"><h3>The cheap guy</h3><small>$ · template builder</small><ul><li>Looks like everyone else</li><li>Breaks on the next update</li><li>Gone after launch</li><li>You're renting, not owning</li></ul></div>
-      <div class="vs-col us"><h3>Webrivio</h3><small>From $499 · custom, fast</small><ul><li>Designed from scratch for you</li><li>Built to bring in calls</li><li>Live 48h after your content*</li><li>You own the code, for good</li></ul></div>
+      <div class="vs-col us"><h3>Webrivio</h3><small>From $499 · custom, fast</small><ul><li>Designed from scratch for you</li><li>Built to bring in calls</li><li>Live 48h after your content*</li><li>Help whenever you need it</li></ul></div>
       <div class="vs-col"><h3>The big agency</h3><small>$$$$ · 6-month timeline</small><ul><li>Five-figure invoices</li><li>Endless meetings</li><li>You're the smallest account</li><li>Built for enterprise, not Main St.</li></ul></div>
     </div>
     <p class="stat-note">*48 hours from the moment we have your content and payment</p>
   </div>
 </section>
 
+<div class="marq" aria-hidden="true">
+  <div class="marq-row"><span>Your next customer is <span class="it">already looking</span></span><span class="dot">·</span><span>Your next customer is <span class="it">already looking</span></span><span class="dot">·</span></div>
+</div>
 <!-- ============ FINALE (Rejouice "Get to know us") ============ -->
 <section class="sx sx--light fin" data-atm="0.6" aria-labelledby="cta-title">
   <div class="sx-in">
@@ -551,8 +575,11 @@
   </div>
 </section>
 
+</div>
+<!-- /flow -->
+
 <!-- ============ CASE-FILE MODAL (filled from /case-studies by motion.js) ============ -->
-<dialog class="case-modal" data-lenis-prevent aria-labelledby="case-modal-title" aria-label="Case file">
+<dialog class="case-modal" aria-labelledby="case-modal-title" aria-label="Case file">
   <div class="case-modal-panel">
     <div class="case-modal-top">
       <span class="tiny-mono">Case file</span>
@@ -572,7 +599,7 @@
 </main>
 
 <!-- ============ FOOTER (Rejouice) ============ -->
-<footer class="ft" role="contentinfo">
+<footer class="ft" id="site-menu" role="contentinfo">
   <div class="sx-in">
     <div class="ft-top">
       <div>
@@ -629,10 +656,7 @@
 
 <!-- baseline interactions (works with no libs) -->
 <script src="/assets/app.js" defer></script>
-<!-- atmosphere engine (self-skips; inits after first paint) -->
-<script src="/assets/atmosphere.js" defer></script>
 <!-- motion libraries (vendored, ownable) + enhancement layer -->
-<script src="/assets/vendor/lenis.min.js" defer></script>
 <script src="/assets/vendor/gsap.min.js" defer></script>
 <script src="/assets/vendor/ScrollTrigger.min.js" defer></script>
 <script src="/assets/enhance.js" defer></script>

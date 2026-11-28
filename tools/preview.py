@@ -34,6 +34,11 @@ class CleanUrlHandler(SimpleHTTPRequestHandler):
                 self.path = path + ".html"
         return super().send_head()
 
+    def end_headers(self):
+        # never cache: a stale stylesheet once made the preview look broken
+        self.send_header("Cache-Control", "no-store")
+        super().end_headers()
+
     def log_message(self, fmt, *args):
         pass  # keep the terminal quiet
 

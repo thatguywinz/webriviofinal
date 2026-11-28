@@ -90,7 +90,6 @@
 </head>
 <body data-page="about">
 
-<canvas id="atm-canvas" aria-hidden="true"></canvas>
 <div class="atm-grid" aria-hidden="true"></div>
 
 <a class="skip-link" href="#main">Skip to content</a>
@@ -111,6 +110,7 @@
       <a href="/contact">Contact</a>
     </div>
     <a class="nav-cta" href="/contact">Start a project <span aria-hidden="true">&rarr;</span></a>
+    <a class="nav-menu-nojs" href="#site-menu">Menu</a>
     <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-drawer">
       <span></span><span></span><span></span>
     </button>
@@ -129,12 +129,13 @@
 <main id="main">
 
 <header class="ph" data-atm="1">
+  <div class="ph-art" aria-hidden="true"><svg viewBox="0 0 220 180" aria-hidden="true" focusable="false"><polygon pathLength="1" points="110.0,56.6 227.8,124.6 110.0,192.6 -7.8,124.6"/><polygon pathLength="1" points="-7.8,128.0 110.0,196.0 110.0,192.6 -7.8,124.6"/><polygon pathLength="1" points="227.8,128.0 110.0,196.0 110.0,192.6 227.8,124.6"/><ellipse pathLength="1" cx="110" cy="128" rx="70" ry="40"/><ellipse pathLength="1" cx="110" cy="128" rx="40" ry="23"/><path pathLength="1" class="acc" d="M110 126 C 96 104, 88 92, 88 80 a22 22 0 0 1 44 0 c0 12 -8 24 -22 46Z"/><circle pathLength="1" class="acc" cx="110" cy="80" r="7"/></svg></div>
   <div class="sx-in">
     <span class="lbl ph-eyebrow">About · The studio</span>
     <h1>A web design studio <span class="it">built in Toronto.</span></h1>
     <p class="twotone ph-lede">We are Rudra Garg and Ayzah Ashraf, <span class="dim">and we build custom websites for small businesses across Toronto and the GTA: from $499, live in 48 hours once your content and payment are in.</span></p>
     
-    <div class="rule-row" style="grid-template-columns: 1fr;"><div class="meta4"><div><small>Based in</small><b>Toronto, ON</b></div><div><small>Serving</small><b>Toronto &amp; the GTA</b></div><div><small>The studio</small><b>2 founders</b></div><div><small>Backed by</small><b>Summer Company</b></div></div></div>
+    <div class="rule-row" style="grid-template-columns: 1fr;"><div class="meta4"><div><small>Based in</small><b>Toronto, ON</b></div><div><small>Serving</small><b>Toronto &amp; the GTA</b></div><div><small>The studio</small><b>Small team</b></div><div><small>Backed by</small><b>Summer Company</b></div></div></div>
     
   </div>
 </header>
@@ -146,7 +147,7 @@
       <span class="lbl">Why Webrivio exists</span>
       <h2 class="statement" id="story-title" data-lines style="margin-top: 24px;">Small businesses were overcharged. <span class="dim">So we published the price.</span></h2>
       <div class="rule-row">
-        <span>We are two people from Toronto who got tired of watching small businesses pay agency prices for template websites.</span>
+        <span>We are a Toronto team that got tired of watching small businesses pay agency prices for template websites.</span>
         <div>
           <p>We entered a competition and won. That led to an interview, and then a place in Summer Company, a Province of Ontario startup program, which came with a $3,000 grant. That grant is what started the studio.</p>
           <p>We applied because we kept seeing the same story. An owner hands a designer thousands of dollars, waits months, and gets back something generic with their logo dropped on it.</p>
@@ -161,16 +162,12 @@
 <section class="sx sx--light" data-atm="0.3" aria-labelledby="team-title">
   <div class="sx-in">
     <div class="lrow" style="border-top: 0; padding-top: 0;">
-      <div class="lrow-t"><span class="lbl">The people</span><h2 class="big-h2" id="team-title" data-lines>The two people who <span class="it">do the work.</span></h2></div>
-      <div class="lrow-c"><p>You hear from Ayzah first, and Rudra builds the site. There is no account manager in between, and nothing gets outsourced.</p></div>
+      <div class="lrow-t"><span class="lbl">The team</span><h2 class="big-h2" id="team-title" data-lines>Meet the <span class="it">team.</span></h2></div>
+      <div class="lrow-c"><p>You talk to the people who build your site. There is no account manager in between, and nothing gets outsourced.</p></div>
     </div>
     <div class="founders">
-      <div class="founder-card"><picture><source srcset="/assets/team/rudra-garg.webp" type="image/webp" /><img src="/assets/team/rudra-garg.jpg" alt="Rudra Garg, founder and designer of Webrivio" width="800" height="800" loading="lazy" decoding="async" /></picture><div class="founder-cap"><div><b>Rudra Garg</b><span>Founder &amp; Designer</span></div><a href="https://www.linkedin.com/in/rudgarg/" rel="noopener">LinkedIn</a></div></div>
-      <div class="founder-card"><picture><source srcset="/assets/team/ayzah-ashraf.webp" type="image/webp" /><img src="/assets/team/ayzah-ashraf.jpg" alt="Ayzah Ashraf, co-founder of Webrivio" width="800" height="800" loading="lazy" decoding="async" /></picture><div class="founder-cap"><div><b>Ayzah Ashraf</b><span>Co-founder, Client Relations &amp; Outreach</span></div><a href="https://www.linkedin.com/in/ayzah-ashraf-91668937a/" rel="noopener">LinkedIn</a></div></div>
-    </div>
-    <div class="figs" style="--n:2; margin-top: clamp(40px, 5vw, 64px);">
-      <div class="fig"><h3>Rudra Garg</h3><p>Rudra designs and builds every Webrivio site: layout, typography, copy structure, and performance. If something on your site moves, Rudra put it there.</p></div>
-      <div class="fig"><h3>Ayzah Ashraf</h3><p>Ayzah is who you hear from first: outreach, client relations, scoping the project with you, and keeping the build on schedule from the fit call through to handoff.</p></div>
+      <figure class="founder-card"><div class="founder-img"><picture><source srcset="/assets/team/rudra-garg-bw.webp" type="image/webp" /><img src="/assets/team/rudra-garg-bw.jpg" alt="Rudra Garg, founder and designer of Webrivio" width="640" height="640" loading="lazy" decoding="async" /></picture></div><figcaption class="founder-cap"><b>Rudra Garg</b><span class="badge">Founder &amp; Designer</span></figcaption></figure>
+      <figure class="founder-card"><div class="founder-img"><picture><source srcset="/assets/team/ayzah-ashraf-bw.webp" type="image/webp" /><img src="/assets/team/ayzah-ashraf-bw.jpg" alt="Ayzah Ashraf, co-founder of Webrivio" width="640" height="640" loading="lazy" decoding="async" /></picture></div><figcaption class="founder-cap"><b>Ayzah Ashraf</b><span class="badge">Co-founder &amp; Client Relations</span></figcaption></figure>
     </div>
   </div>
 </section>
@@ -187,22 +184,17 @@
 <section class="sx sx--light" data-atm="0.2" aria-labelledby="honest-title">
   <div class="sx-in">
     <span class="lbl">How we show the work</span>
-    <h2 class="statement" id="honest-title" data-lines style="margin: 24px 0 clamp(48px, 6vw, 88px);">No client logos. No testimonials. <span class="dim">Just the work.</span></h2>
-    <div class="figs" style="--n:4;" data-stagger><div class="fig"><span class="fig-n">01</span><div class="fig-art"><svg viewBox="0 0 220 180" aria-hidden="true" focusable="false"><polygon points="110.0,68.6 203.5,122.6 110.0,176.6 16.5,122.6"/><polygon points="16.5,128.0 110.0,182.0 110.0,176.6 16.5,122.6"/><polygon points="203.5,128.0 110.0,182.0 110.0,176.6 203.5,122.6"/><polygon points="110.0,56.9 203.5,110.9 110.0,164.9 16.5,110.9"/><polygon points="16.5,116.3 110.0,170.3 110.0,164.9 16.5,110.9"/><polygon points="203.5,116.3 110.0,170.3 110.0,164.9 203.5,110.9"/><polygon points="110.0,45.2 203.5,99.2 110.0,153.2 16.5,99.2"/><polygon points="16.5,104.6 110.0,158.6 110.0,153.2 16.5,99.2"/><polygon points="203.5,104.6 110.0,158.6 110.0,153.2 203.5,99.2"/><polygon points="110.0,33.5 203.5,87.5 110.0,141.5 16.5,87.5"/><polygon points="16.5,92.9 110.0,146.9 110.0,141.5 16.5,87.5"/><polygon points="203.5,92.9 110.0,146.9 110.0,141.5 203.5,87.5"/><polygon points="110.0,21.8 203.5,75.8 110.0,129.8 16.5,75.8"/><polygon points="16.5,81.2 110.0,135.2 110.0,129.8 16.5,75.8"/><polygon points="203.5,81.2 110.0,135.2 110.0,129.8 203.5,75.8"/><polygon points="110.0,10.1 203.5,64.1 110.0,118.1 16.5,64.1" class="acc"/><polygon points="16.5,69.5 110.0,123.5 110.0,118.1 16.5,64.1"/><polygon points="203.5,69.5 110.0,123.5 110.0,118.1 203.5,64.1"/></svg></div><h3>The work speaks first</h3><p>Everything we want you to judge us on is on our <a href="/case-studies" style="color: var(--blue); text-decoration: underline;">case studies page</a>: full builds, real screenshots, and before-and-afters you can drag yourself.</p></div><div class="fig"><span class="fig-n">02</span><div class="fig-art"><svg viewBox="0 0 220 180" aria-hidden="true" focusable="false"><polygon points="87.9,67.7 205.7,135.7 132.1,178.2 14.3,110.2"/><polygon points="14.3,115.2 132.1,183.2 132.1,178.2 14.3,110.2"/><polygon points="205.7,140.8 132.1,183.2 132.1,178.2 205.7,135.7"/><circle cx="86" cy="64" r="16"/><path d="M60 120 C60 98 112 98 112 120"/><circle class="acc" cx="134" cy="58" r="16"/><path class="acc" d="M108 114 C108 92 160 92 160 114"/></svg></div><h3>You get the founders</h3><p>Two people, both on this page, and that is the whole studio. Your project gets the same two sets of hands from the first call to launch.</p></div><div class="fig"><span class="fig-n">03</span><div class="fig-art"><svg viewBox="0 0 220 180" aria-hidden="true" focusable="false"><polygon points="110.0,63.4 213.1,122.9 110.0,182.4 6.9,122.9"/><polygon points="6.9,128.0 110.0,187.5 110.0,182.4 6.9,122.9"/><polygon points="213.1,128.0 110.0,187.5 110.0,182.4 213.1,122.9"/><circle class="acc" cx="88" cy="84" r="20"/><path class="acc" d="M106 92 L150 112 M136 106 L130 118 M146 110 L140 122"/></svg></div><h3>The price is published</h3><p>From $499, published openly, and agreed in writing before we start. No quote games and no surprise line items.</p></div><div class="fig"><span class="fig-n">04</span><div class="fig-art"><svg viewBox="0 0 220 180" aria-hidden="true" focusable="false"><polygon points="80.6,61.7 86.4,65.1 20.2,103.4 14.3,100.0"/><polygon points="14.3,115.2 20.2,118.7 20.2,103.4 14.3,100.0"/><polygon points="86.4,80.4 20.2,118.7 20.2,103.4 86.4,65.1"/><polygon points="93.8,58.3 99.7,61.7 33.4,100.0 27.6,96.6"/><polygon points="27.6,122.9 33.4,126.3 33.4,100.0 27.6,96.6"/><polygon points="99.7,88.1 33.4,126.3 33.4,100.0 99.7,61.7"/><polygon points="107.1,54.9 112.9,58.3 46.7,96.5 40.8,93.2"/><polygon points="40.8,130.6 46.7,133.9 46.7,96.5 40.8,93.2"/><polygon points="112.9,95.7 46.7,133.9 46.7,96.5 112.9,58.3"/><polygon points="120.3,51.5 126.2,54.9 59.9,93.2 54.1,89.8"/><polygon points="54.1,138.2 59.9,141.6 59.9,93.2 54.1,89.8"/><polygon points="126.2,103.3 59.9,141.6 59.9,93.2 126.2,54.9"/><polygon points="133.6,48.1 139.4,51.5 73.2,89.8 67.3,86.3"/><polygon points="67.3,145.8 73.2,149.2 73.2,89.8 67.3,86.3"/><polygon points="139.4,111.0 73.2,149.2 73.2,89.8 139.4,51.5"/><polygon points="146.8,44.7 152.7,48.1 86.4,86.4 80.6,83.0"/><polygon points="80.6,153.5 86.4,156.9 86.4,86.4 80.6,83.0"/><polygon points="152.7,118.7 86.4,156.9 86.4,86.4 152.7,48.1"/><polygon points="160.1,41.3 165.9,44.7 99.7,83.0 93.8,79.6"/><polygon points="93.8,161.2 99.7,164.6 99.7,83.0 93.8,79.6"/><polygon points="165.9,126.3 99.7,164.6 99.7,83.0 165.9,44.7"/><polygon points="173.3,37.9 179.2,41.3 112.9,79.5 107.1,76.2"/><polygon points="107.1,168.8 112.9,172.2 112.9,79.5 107.1,76.2"/><polygon points="179.2,133.9 112.9,172.2 112.9,79.5 179.2,41.3"/><polygon points="186.6,34.5 192.4,37.9 126.2,76.1 120.3,72.7" class="acc"/><polygon points="120.3,176.4 126.2,179.8 126.2,76.1 120.3,72.7"/><polygon points="192.4,141.6 126.2,179.8 126.2,76.1 192.4,37.9"/></svg></div><h3>The work has to be good</h3><p>Every site we ship is custom-built, fast on a phone, and made to turn visitors into calls.</p></div></div>
+    <h2 class="statement" id="honest-title" data-lines style="margin: 24px 0 clamp(48px, 6vw, 88px);">See the work, <span class="dim">then decide.</span></h2>
+    <div class="figs" style="--n:4;" data-stagger><div class="fig"><span class="fig-n">01</span><div class="fig-art"><svg viewBox="0 0 220 180" aria-hidden="true" focusable="false"><polygon points="110.0,68.6 203.5,122.6 110.0,176.6 16.5,122.6"/><polygon points="16.5,128.0 110.0,182.0 110.0,176.6 16.5,122.6"/><polygon points="203.5,128.0 110.0,182.0 110.0,176.6 203.5,122.6"/><polygon points="110.0,56.9 203.5,110.9 110.0,164.9 16.5,110.9"/><polygon points="16.5,116.3 110.0,170.3 110.0,164.9 16.5,110.9"/><polygon points="203.5,116.3 110.0,170.3 110.0,164.9 203.5,110.9"/><polygon points="110.0,45.2 203.5,99.2 110.0,153.2 16.5,99.2"/><polygon points="16.5,104.6 110.0,158.6 110.0,153.2 16.5,99.2"/><polygon points="203.5,104.6 110.0,158.6 110.0,153.2 203.5,99.2"/><polygon points="110.0,33.5 203.5,87.5 110.0,141.5 16.5,87.5"/><polygon points="16.5,92.9 110.0,146.9 110.0,141.5 16.5,87.5"/><polygon points="203.5,92.9 110.0,146.9 110.0,141.5 203.5,87.5"/><polygon points="110.0,21.8 203.5,75.8 110.0,129.8 16.5,75.8"/><polygon points="16.5,81.2 110.0,135.2 110.0,129.8 16.5,75.8"/><polygon points="203.5,81.2 110.0,135.2 110.0,129.8 203.5,75.8"/><polygon points="110.0,10.1 203.5,64.1 110.0,118.1 16.5,64.1" class="acc"/><polygon points="16.5,69.5 110.0,123.5 110.0,118.1 16.5,64.1"/><polygon points="203.5,69.5 110.0,123.5 110.0,118.1 203.5,64.1"/></svg></div><h3>The work speaks first</h3><p>Everything we want you to judge us on is on our <a href="/case-studies" style="color: var(--accent-glow); text-decoration: underline;">case studies page</a>: full builds, real screenshots, and before-and-afters you can drag yourself.</p></div><div class="fig"><span class="fig-n">02</span><div class="fig-art"><svg viewBox="0 0 220 180" aria-hidden="true" focusable="false"><polygon points="87.9,67.7 205.7,135.7 132.1,178.2 14.3,110.2"/><polygon points="14.3,115.2 132.1,183.2 132.1,178.2 14.3,110.2"/><polygon points="205.7,140.8 132.1,183.2 132.1,178.2 205.7,135.7"/><circle cx="86" cy="64" r="16"/><path d="M60 120 C60 98 112 98 112 120"/><circle class="acc" cx="134" cy="58" r="16"/><path class="acc" d="M108 114 C108 92 160 92 160 114"/></svg></div><h3>You work with the team</h3><p>The people you talk to are the people who build your site, from the first call to launch. Nothing is handed off.</p></div><div class="fig"><span class="fig-n">03</span><div class="fig-art"><svg viewBox="0 0 220 180" aria-hidden="true" focusable="false"><polygon points="110.0,63.4 213.1,122.9 110.0,182.4 6.9,122.9"/><polygon points="6.9,128.0 110.0,187.5 110.0,182.4 6.9,122.9"/><polygon points="213.1,128.0 110.0,187.5 110.0,182.4 213.1,122.9"/><circle class="acc" cx="88" cy="84" r="20"/><path class="acc" d="M106 92 L150 112 M136 106 L130 118 M146 110 L140 122"/></svg></div><h3>The price is published</h3><p>From $499, published openly, and agreed in writing before we start. No quote games and no surprise line items.</p></div><div class="fig"><span class="fig-n">04</span><div class="fig-art"><svg viewBox="0 0 220 180" aria-hidden="true" focusable="false"><polygon points="80.6,61.7 86.4,65.1 20.2,103.4 14.3,100.0"/><polygon points="14.3,115.2 20.2,118.7 20.2,103.4 14.3,100.0"/><polygon points="86.4,80.4 20.2,118.7 20.2,103.4 86.4,65.1"/><polygon points="93.8,58.3 99.7,61.7 33.4,100.0 27.6,96.6"/><polygon points="27.6,122.9 33.4,126.3 33.4,100.0 27.6,96.6"/><polygon points="99.7,88.1 33.4,126.3 33.4,100.0 99.7,61.7"/><polygon points="107.1,54.9 112.9,58.3 46.7,96.5 40.8,93.2"/><polygon points="40.8,130.6 46.7,133.9 46.7,96.5 40.8,93.2"/><polygon points="112.9,95.7 46.7,133.9 46.7,96.5 112.9,58.3"/><polygon points="120.3,51.5 126.2,54.9 59.9,93.2 54.1,89.8"/><polygon points="54.1,138.2 59.9,141.6 59.9,93.2 54.1,89.8"/><polygon points="126.2,103.3 59.9,141.6 59.9,93.2 126.2,54.9"/><polygon points="133.6,48.1 139.4,51.5 73.2,89.8 67.3,86.3"/><polygon points="67.3,145.8 73.2,149.2 73.2,89.8 67.3,86.3"/><polygon points="139.4,111.0 73.2,149.2 73.2,89.8 139.4,51.5"/><polygon points="146.8,44.7 152.7,48.1 86.4,86.4 80.6,83.0"/><polygon points="80.6,153.5 86.4,156.9 86.4,86.4 80.6,83.0"/><polygon points="152.7,118.7 86.4,156.9 86.4,86.4 152.7,48.1"/><polygon points="160.1,41.3 165.9,44.7 99.7,83.0 93.8,79.6"/><polygon points="93.8,161.2 99.7,164.6 99.7,83.0 93.8,79.6"/><polygon points="165.9,126.3 99.7,164.6 99.7,83.0 165.9,44.7"/><polygon points="173.3,37.9 179.2,41.3 112.9,79.5 107.1,76.2"/><polygon points="107.1,168.8 112.9,172.2 112.9,79.5 107.1,76.2"/><polygon points="179.2,133.9 112.9,172.2 112.9,79.5 179.2,41.3"/><polygon points="186.6,34.5 192.4,37.9 126.2,76.1 120.3,72.7" class="acc"/><polygon points="120.3,176.4 126.2,179.8 126.2,76.1 120.3,72.7"/><polygon points="192.4,141.6 126.2,179.8 126.2,76.1 192.4,37.9"/></svg></div><h3>The work has to be good</h3><p>Every site we ship is custom-built, fast on a phone, and made to turn visitors into calls.</p></div></div>
     <p class="note-line"><b>Northline Roofing</b>, the concept build on our <a href="/roofing-website-design-toronto">roofing guide</a>, is a fictional brand we built to show the standard we hold ourselves to. Nobody commissioned it, and we say so everywhere it appears.</p>
   </div>
 </section>
 
-<section class="sx sx--tight" data-atm="0.35" aria-label="Selected builds">
-  <div class="sx-in">
-    <div class="head-row"><span class="lbl lbl--plain" style="color: var(--ink-soft); letter-spacing: 0.12em;">Selected builds</span><a href="/case-studies">The work, up close <span class="ar" aria-hidden="true">&#8599;</span></a></div>
-    <div class="split2" style="margin-top:0">
-      <a class="panel" href="/case-studies#waxing"><picture><source srcset="/assets/work/waxing-scroll.webp" type="image/webp" /><img src="/assets/work/waxing-scroll.jpg" alt="A waxing studio's website in bold violet and yellow" width="1024" height="2914" loading="lazy" decoding="async" /></picture><span class="panel-cap"><b>Waxing studio</b><span>Edmonton, AB</span></span></a>
-      <a class="panel" href="/case-studies#therapy"><picture><source srcset="/assets/work/therapy-scroll.webp" type="image/webp" /><img src="/assets/work/therapy-scroll.jpg" alt="A therapy practice's website in olive and cream" width="1024" height="2914" loading="lazy" decoding="async" /></picture><span class="panel-cap"><b>Men's therapy</b><span>Toronto</span></span></a>
-    </div>
-  </div>
-</section>
 
+<div class="marq" aria-hidden="true">
+  <div class="marq-row"><span>Built in <span class="it">Toronto</span></span><span class="dot">·</span><span>Small team</span><span class="dot">·</span><span>No account managers</span><span class="dot">·</span><span>Built in <span class="it">Toronto</span></span><span class="dot">·</span><span>Small team</span><span class="dot">·</span><span>No account managers</span><span class="dot">·</span></div>
+  <div class="marq-row"><span class="o">Toronto</span><span class="dot">·</span><span class="o">North York</span><span class="dot">·</span><span class="o">Scarborough</span><span class="dot">·</span><span class="o">Mississauga</span><span class="dot">·</span><span class="o">Vaughan</span><span class="dot">·</span><span class="o">Toronto</span><span class="dot">·</span><span class="o">North York</span><span class="dot">·</span><span class="o">Scarborough</span><span class="dot">·</span><span class="o">Mississauga</span><span class="dot">·</span><span class="o">Vaughan</span><span class="dot">·</span></div>
+</div>
 <!-- ============ FINALE (Rejouice "Get to know us") ============ -->
 <section class="sx sx--light fin" data-atm="0.6" aria-labelledby="about-cta">
   <div class="sx-in">
@@ -217,7 +209,7 @@
 </main>
 
 <!-- ============ FOOTER (Rejouice) ============ -->
-<footer class="ft" role="contentinfo">
+<footer class="ft" id="site-menu" role="contentinfo">
   <div class="sx-in">
     <div class="ft-top">
       <div>
@@ -271,8 +263,6 @@
 </div>
 
 <script src="/assets/app.js" defer></script>
-<script src="/assets/atmosphere.js" defer></script>
-<script src="/assets/vendor/lenis.min.js" defer></script>
 <script src="/assets/vendor/gsap.min.js" defer></script>
 <script src="/assets/vendor/ScrollTrigger.min.js" defer></script>
 <script src="/assets/enhance.js" defer></script>

@@ -39,11 +39,12 @@
   opacity: 0;
 }
 .orb-card.ph { aspect-ratio: 390 / 844; border-radius: 10px; }
-.orb-card::after {
-  /* the silhouette: cards arrive as flat navy shapes and resolve into the build */
-  content: ''; position: absolute; inset: 0; border-radius: inherit;
+.orb-card .veil {
+  /* the silhouette: cards arrive as flat navy shapes and resolve into the build
+     (opacity written directly by orbit.js; no custom property, no restyle) */
+  position: absolute; inset: 0; border-radius: inherit;
   background: var(--surface);
-  opacity: var(--veil, 1);
+  opacity: 1;
 }
 
 /* the big title, sized like the hero H1 */

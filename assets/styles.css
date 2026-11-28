@@ -70,7 +70,7 @@ html, body { background: var(--bg); color: var(--ink); }
 /* overflow-x: clip contains the full-bleed hero field (100vw can exceed the
    content width by the scrollbar) without creating a scroll container — safe
    for vertical/smooth scroll. */
-html { scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; overflow-x: clip; }
+html { scroll-behavior: smooth; scroll-padding-top: 96px; -webkit-tap-highlight-color: transparent; overflow-x: clip; }
 
 body {
   font-family: var(--sans);
@@ -90,7 +90,7 @@ body {
   position: absolute;
   left: -9999px;
   top: 0;
-  background: var(--accent);
+  background: #2B52DB; /* --blue: white on it is 6.3:1 */
   color: white;
   padding: 12px 18px;
   font-size: 14px;
@@ -113,16 +113,7 @@ body {
 html { font-size-adjust: 0.5; }
 
 /* grain overlay */
-body::before {
-  content: '';
-  position: fixed; inset: 0;
-  pointer-events: none;
-  z-index: 200;
-  /* normal blending: an overlay blend on a fixed full-screen layer makes the
-     browser re-blend the whole page on every paint */
-  opacity: 0.03;
-  background-image: url("data:image/svg+xml;utf8,<svg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)' opacity='0.9'/></svg>");
-}
+/* film grain removed (Nov 27): a fixed full-screen overlay repainted on every scroll frame */
 
 /* atmosphere layer 1 — depth gradient (always painted; the reduced-motion /
    no-JS / contact / 404 final state). Orb positions set per page via data-page. */
@@ -301,6 +292,7 @@ h3.display { font-size: clamp(32px, 4.2vw, 64px); }
 @keyframes pulse { 0%,100% { opacity: .5; } 50% { opacity: 1; transform: scale(1.25); } }
 
 /* mobile nav toggle (hamburger) */
+.nav-menu-nojs { display: none; }
 .nav-toggle {
   display: none;
   width: 44px; height: 44px;
@@ -1212,6 +1204,9 @@ html:not(.js) .svc-schematic svg path, html:not(.js) .svc-schematic svg circle, 
   .nav-cta { display: none; }
   .nav-toggle { display: inline-flex; }
   .nav-inner { gap: 12px; padding: 8px 8px 8px 18px; }
+  /* without JS the drawer can't open, so the menu button becomes a link to the footer's full nav */
+  html:not(.js) .nav-toggle { display: none; }
+  html:not(.js) .nav-menu-nojs { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border: 1px solid var(--border); border-radius: 999px; font-size: 14px; color: var(--ink); }
 }
 
 @media (max-width: 640px) {
@@ -1286,7 +1281,6 @@ html:not(.js) .svc-schematic svg path, html:not(.js) .svc-schematic svg circle, 
     right: -20%;
     top: 12%;
   }
-  body::before { opacity: 0.035; }
   .nav-inner {
     backdrop-filter: blur(16px) saturate(1.3);
     -webkit-backdrop-filter: blur(16px) saturate(1.3);
@@ -1312,7 +1306,6 @@ html:not(.js) .svc-schematic svg path, html:not(.js) .svc-schematic svg circle, 
    on mid-range phones. Below 860px / on touch screens the glass becomes an
    opaque tint and the grain (already at 3.5%) is dropped. */
 @media (max-width: 860px), (pointer: coarse) {
-  body::before { display: none; }
   .nav-inner, .mobile-cta, .nav-drawer, .ba-knob {
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
@@ -1335,3 +1328,7 @@ html:not(.js) .svc-schematic svg path, html:not(.js) .svc-schematic svg circle, 
 /* the wordmark holds its final width before the serif loads, so the centred
    nav pill never re-centres on font swap (CLS) */
 .nav-brand em { display: inline-block; width: 2.93em; white-space: nowrap; }
+
+/* scroll performance (Nov 27): the fixed nav pill no longer blurs the page
+   behind it on every frame; a near-solid tint reads the same */
+.nav-inner { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; background: rgba(9, 17, 33, 0.92); }

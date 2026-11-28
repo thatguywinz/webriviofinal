@@ -1,8 +1,8 @@
 /* Webrivio — "orbit" selected-work section.
    Desktop (>=900px), motion allowed, GSAP present: pin the section and drive a
    cloud of screenshot cards with scroll progress. Otherwise do nothing and the
-   static reel in the HTML stays. Card art reuses the build's -scroll image at
-   different offsets, so no extra downloads beyond one image per build. */
+   static reel in the HTML stays. Card art is pre-cut from each build's home
+   page capture (assets/work/orbit/<slug>-a/-b/-p.webp). */
 (() => {
   'use strict';
   const root = document.querySelector('.orbit');
@@ -19,23 +19,25 @@
   const metas = [...meta.querySelectorAll('li')];
   const builds = items.map((li) => li.dataset.build);
 
-  /* ---- cards: 3 per build (hero, a deeper crop, the phone) ---- */
+  /* ---- cards: 3 per build, all from its home page: the hero, a close-up of the headline, the phone ---- */
   const rnd = (() => { let s = 7; return () => (s = (s * 16807) % 2147483647) / 2147483647; })();
   const cards = [];
   builds.forEach((b, bi) => {
     const kinds = [
-      { cls: '', img: `/assets/work/${b}-scroll.webp`, pos: '0%' },
-      { cls: '', img: `/assets/work/${b}-scroll.webp`, pos: '55%' },
-      { cls: 'ph', img: `/assets/work/${b}-phone.webp`, pos: '0%' }
+      // small pre-cut thumbnails (assets/work/orbit/): ~8KB each instead of full screenshots
+      { cls: '', img: `/assets/work/orbit/${b}-a.webp`, pos: '0%' },
+      { cls: '', img: `/assets/work/orbit/${b}-b.webp`, pos: '0%' },
+      { cls: 'ph', img: `/assets/work/orbit/${b}-p.webp`, pos: '0%' }
     ];
     kinds.forEach((k) => {
       const el = document.createElement('div');
       el.className = 'orb-card ' + k.cls;
       el.dataset.bg = k.img; // painted only as the section approaches (below)
+      const veilEl = document.createElement('i'); veilEl.className = 'veil'; el.appendChild(veilEl);
       el.style.backgroundPosition = `center ${k.pos}`;
-      if (k.cls === 'ph') el.style.backgroundSize = 'cover';
+      el.style.backgroundSize = 'cover';
       stage.appendChild(el);
-      cards.push({ el, build: bi, phone: !!k.cls, delay: rnd() * 0.14, sx: rnd() - 0.5, sy: rnd() - 0.5, sz: rnd(), jit: rnd() });
+      cards.push({ el, veilEl, build: bi, phone: !!k.cls, delay: rnd() * 0.14, sx: rnd() - 0.5, sy: rnd() - 0.5, sz: rnd(), jit: rnd() });
     });
   });
 
@@ -113,13 +115,13 @@
 
       const isFocus = focus >= 0 && c.build === focus;
       if (isFocus) z += 160;
-      let veil = 1 - clamp((t - 0.55) / 0.4);
+      let veil = 1 - clamp((t - 0.3) / 0.4);
       let op = clamp(t * 3) * (1 - scatter);
-      // the other builds sink back into navy silhouettes (never a grey haze)
-      if (focus >= 0 && !isFocus) { veil = Math.max(veil, 0.9); op *= 0.6; }
+      // the other builds dim back a little; their screenshots stay readable
+      if (focus >= 0 && !isFocus) { veil = Math.max(veil, 0.45); op *= 0.85; }
       c.el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, ${z.toFixed(1)}px) translateY(-50%)`;
       c.el.style.opacity = op.toFixed(3);
-      c.el.style.setProperty('--veil', veil.toFixed(3));
+      c.veilEl.style.opacity = veil.toFixed(3);
     }
 
     const tOut = clamp((p - 0.1) / 0.16);
@@ -140,12 +142,10 @@
     scrollTrigger: {
       trigger: root,
       start: 'top top',
-      end: () => '+=' + Math.round(innerHeight * 4.4),
+      end: () => '+=' + Math.round(innerHeight * 3.4),
       pin: root.querySelector('.orbit-pin'),
-      scrub: 1.3,
+      scrub: 0.1,
       invalidateOnRefresh: true
     }
   });
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => ScrollTrigger.refresh());
-  addEventListener('load', () => ScrollTrigger.refresh());
 })();

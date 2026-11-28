@@ -1,5 +1,5 @@
 /* Webrivio — enhancement layer (motion + interactive components)
-   Loads after Lenis + GSAP (vendored). Everything here is progressive:
+   Loads after GSAP (vendored). Everything here is progressive:
    if a library is missing or motion is reduced, the page still works and
    every value/CTA is already present in the static HTML.
 */
@@ -8,52 +8,27 @@
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const fine = matchMedia('(pointer: fine)').matches;
   const hasGSAP = typeof window.gsap !== 'undefined';
-  const hasLenis = typeof window.Lenis !== 'undefined';
 
-  /* ---------------- Lenis smooth scroll + ScrollTrigger ---------------- */
-  let lenis = null;
-  if (hasLenis && !reduce) {
-    lenis = new Lenis({ lerp: 0.075, wheelMultiplier: 0.95, smoothWheel: true });
-    window.lenis = lenis; // exposed for debugging / programmatic scroll
-    if (hasGSAP && gsap.ticker) {
-      gsap.ticker.add((t) => lenis.raf(t * 1000));
-      gsap.ticker.lagSmoothing(0);
-    } else {
-      const raf = (t) => { lenis.raf(t); requestAnimationFrame(raf); };
-      requestAnimationFrame(raf);
-    }
-    // keep anchor links working through Lenis
-    document.addEventListener('click', (e) => {
-      const a = e.target.closest('a[href^="#"]');
-      if (!a) return;
-      const id = a.getAttribute('href');
-      if (id.length < 2) return;
-      const t = document.querySelector(id);
-      if (t) { e.preventDefault(); lenis.scrollTo(t, { offset: -90 }); }
-    });
-    // Honor an initial URL hash (e.g. arriving at /work#northline from the homepage).
-    // Lenis resets scroll on init and drops the browser's native jump; fonts,
-    // reveals, the injected signal SVG and lazy images then keep shifting the
-    // target for ~1s. Re-apply the scroll across that settle window, but stop
-    // the moment the visitor takes over so we never yank them back.
-    if (location.hash.length > 1) {
-      let target = null;
-      try { target = document.querySelector(location.hash); } catch (_) { /* invalid selector */ }
-      if (target) {
-        let cancelled = false;
-        const cancel = () => { cancelled = true; };
-        ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach((ev) =>
-          window.addEventListener(ev, cancel, { once: true, passive: true }));
-        const goHash = () => { if (!cancelled) lenis.scrollTo(target, { offset: -96, immediate: true }); };
-        [60, 300, 650, 1100].forEach((ms) => setTimeout(goHash, ms));
-        if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => setTimeout(goHash, 80));
-      }
+  /* ---------------- native scroll (Nov 27) ----------------
+     Lenis smooth scrolling was removed: the owner found any easing on the
+     wheel felt delayed. Scrolling is the browser's own; scroll-linked motion
+     attaches directly to it. Anchor jumps use CSS scroll-behavior. Pinned
+     sections that load late can push a #hash target down, so re-apply the
+     jump once fonts and images settle, unless the visitor has taken over. */
+  if (location.hash.length > 1) {
+    let target = null;
+    try { target = document.querySelector(location.hash); } catch (_) { /* invalid selector */ }
+    if (target) {
+      let cancelled = false;
+      ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach((ev) =>
+        window.addEventListener(ev, () => { cancelled = true; }, { once: true, passive: true }));
+      const goHash = () => { if (!cancelled) target.scrollIntoView({ behavior: 'auto', block: 'start' }); };
+      addEventListener('load', () => setTimeout(goHash, 120), { once: true });
     }
   }
 
   if (hasGSAP && window.ScrollTrigger) {
     gsap.registerPlugin(ScrollTrigger);
-    if (lenis) lenis.on('scroll', ScrollTrigger.update);
   }
 
   /* ---------------- helpers ---------------- */
@@ -283,8 +258,4 @@
     onScroll();
   }
 
-  // recalc ScrollTrigger after fonts load (serif metrics shift layout)
-  if (document.fonts && document.fonts.ready && hasGSAP && window.ScrollTrigger) {
-    document.fonts.ready.then(() => ScrollTrigger.refresh());
-  }
 })();
